@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main" class="container">
+  <a href="/learn">학습 목록</a>
+  <article class="lesson-page">
+    <h1><%= title %></h1>
+    <dl class="ask-bait">
+      <dt>이렇게 생겼으면</dt><dd><%= type.spot %></dd>
+      <dt>묻는 것</dt><dd><%= type.asks %></dd>
+      <dt>낚는 방법</dt><dd><%= type.bait %></dd>
+    </dl>
+    <section>
+      <h2>순서</h2>
+      <ol class="steps"><% type.steps.forEach(([name, text]) => { %><li><h3><%= name %></h3><% if (text) { %><p><%= text %></p><% } %></li><% }) %></ol>
+    </section>
+    <section>
+      <h2>이게 나오면 이것</h2>
+      <p>예외가 적혀 있지 않은 줄은 그대로 골라도 됩니다.</p>
+      <%- include('partials/lesson-table', { table: [['이게 나오면', '이것', '예외'], ...type.rules.map(([see, pick, except]) => [see, pick, except || '없음'])] }) %>
+    </section>
+    <% const x = type.example; %>
+    <section>
+      <h2>같이 풀어 보기</h2>
+      <div class="sheet">
+        <% if (x.text) { %><p class="passage" lang="en"><%= x.text %></p><% } %>
+        <p class="q-prompt en" lang="en"><%= x.question %></p>
+        <ol class="example-choices"><% x.choices.forEach((c, i) => { %><li class="en" lang="en"><span class="bubble" aria-hidden="true"><%= 'ABCD'[i] %></span><%= c %></li><% }) %></ol>
+        <details>
+          <summary>골랐으면 풀이 펼치기</summary>
+          <ol><% x.walk.forEach((w) => { %><li><%= w %></li><% }) %></ol>
+          <p><strong>정답: </strong><span class="en" lang="en"><%= x.answer %></span></p>
+        </details>
+      </div>
+    </section>
+    <section class="notice notice-red">
+      <h2>한 번 더 조심할 것</h2>
+      <ul><% type.traps.forEach((t) => { %><li><%= t %></li><% }) %></ul>
+    </section>
+    <% if (related.length) { %><p class="mt-4"><strong>관련 강의:</strong> <% related.forEach((l, i) => { %><%= i ? ', ' : '' %><a href="<%= l.href %>"><%= l.title %></a><% }) %></p><% } %>
+    <div class="lesson-end">
+      <% if (sort) { %><a class="btn btn-lg btn-ink" href="<%= sort.href %>">구분 퀴즈: <%= sort.title %></a><% } %>
+      <% if (type.practice) { %><a class="btn btn-lg btn-ink" href="<%= type.practice[1] %>"><%= type.practice[0] %></a><% } %>
+      <% if (next) { %><a class="btn btn-lg btn-outline-ink" href="/learn/types/<%= next.id %>">다음: <%= next.title %></a><% } %>
+    </div>
+  </article>
+</main>
+<%- include('partials/scripts') %>

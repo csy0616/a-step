@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main" class="container">
+  <a href="/learn">학습 목록</a>
+  <article class="lesson-page">
+    <h1><%= method.title %></h1>
+    <p><%= method.intro %></p>
+    <%- include('partials/lesson-table', { table: method.table }) %>
+    <section>
+      <h2>순서</h2>
+      <ol class="steps"><% method.steps.forEach(([title, text]) => { %><li><h3><%= title %></h3><p><%= text %></p></li><% }) %></ol>
+    </section>
+    <% if (method.example) { const x = method.example; %>
+    <section>
+      <h2>같이 풀어 보기</h2>
+      <div class="sheet">
+        <% if (x.text) { %><p class="passage" lang="en"><%= x.text %></p><% } %>
+        <p class="q-prompt <%= /[가-힣]/.test(x.question) ? '' : 'en' %>"><%= x.question %></p>
+        <% if (x.choices) { %><ol class="example-choices"><% x.choices.forEach((c, i) => { %><li class="en" lang="en"><span class="bubble" aria-hidden="true"><%= 'ABCD'[i] %></span><%= c %></li><% }) %></ol><% } %>
+        <details>
+          <summary><%= x.choices ? '골랐으면 풀이 펼치기' : '예시 답변과 풀이 펼치기' %></summary>
+          <% if (x.sample) { %><p class="en sample" lang="en"><%= x.sample %></p><% } %>
+          <ol><% x.walk.forEach((w) => { %><li><%= w %></li><% }) %></ol>
+          <% if (x.answer) { %><p><strong>정답: </strong><span class="en" lang="en"><%= x.answer %></span></p><% } %>
+        </details>
+      </div>
+    </section>
+    <% } %>
+    <section class="notice notice-red">
+      <h2>자주 하는 실수</h2>
+      <ul><% method.mistakes.forEach((t) => { %><li><%= t %></li><% }) %></ul>
+    </section>
+    <div class="lesson-end">
+      <% method.practice.forEach(([name, href], i) => { %><a class="btn btn-lg <%= i ? 'btn-outline-ink' : 'btn-ink' %>" href="<%= href %>"><%= name %></a><% }) %>
+      <% if (next) { %><a class="btn btn-lg btn-quiet" href="/learn/how/<%= next.id %>">다음: <%= next.title %></a><% } %>
+    </div>
+  </article>
+</main>
+<%- include('partials/scripts') %>

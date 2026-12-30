@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<% const set = place.item; %>
+<main id="main" class="container">
+  <a href="/learn">학습 목록</a>
+  <article class="lesson-page">
+    <h1><%= set.title %></h1>
+    <p>해석하지 말고 단서만 보고 바로 고르세요. 맞히면 곧장 다음 문제로 넘어가고, 틀리면 이유가 나옵니다.</p>
+    <%- include('partials/lesson-table', { table: [['이게 보이면', '이쪽'], ...set.key] }) %>
+    <div class="lesson-end">
+      <a class="btn btn-lg btn-ink" href="/drill/lesson?tag=<%= set.id %>"><%= set.items.length %>문제 가려내기</a>
+      <% if (place.next) { %><a class="btn btn-lg btn-outline-ink" href="<%= place.next.href %>">다음: <%= place.next.title %></a><% } %>
+      <a class="btn btn-lg btn-quiet" href="/learn/types/<%= type.id %>"><%= type.title %> 푸는 순서</a>
+    </div>
+  </article>
+</main>
+<%- include('partials/scripts') %>

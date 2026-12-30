@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<% const group = place.item; %>
+<main id="main" class="container">
+  <a href="/learn">학습 목록</a>
+  <h1><%= group.title %></h1>
+  <p class="text-soft"><%= group.summary %></p>
+  <div class="toolbar">
+    <button class="btn btn-outline-ink" id="play-all">전체 이어 듣기</button>
+    <button class="btn btn-outline-ink" id="hide-meaning" aria-pressed="false">뜻 가리기</button>
+    <a class="btn btn-ink" href="/drill/lesson?tag=<%= group.id %>"><%= group.items.length %>문제로 확인하기</a>
+  </div>
+  <p id="voice-notice" class="notice" hidden>이 브라우저에는 영어 음성이 없어 소리가 나지 않습니다. Chrome이나 Edge에서 열어 보세요.</p>
+  <ol class="word-list" id="word-list">
+    <% group.items.forEach(([phrase, meaning, en, ko]) => { %>
+    <li>
+      <%- include('partials/speak', { say: /[가-힣]/.test(phrase) ? plain(en) : phrase, label: `${phrase} 듣기` }) %>
+      <div class="word-main"><span class="term en" lang="en"><%= phrase %></span><button class="meaning" type="button"><span><%= meaning %></span></button></div>
+      <div class="word-ex"><p class="en" lang="en"><%- include('partials/marked', { text: en }) %></p><p class="text-soft"><%= ko %></p></div>
+      <%- include('partials/speak', { say: plain(en), label: '예문 듣기' }) %>
+    </li>
+    <% }) %>
+  </ol>
+  <%- include('partials/lesson-end', { place, count: group.items.length }) %>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/study.js'] }) %>

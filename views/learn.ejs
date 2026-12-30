@@ -1,0 +1,82 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<%
+  const zero = { right: 0, tried: 0, total: 0 };
+  const of = (id) => progress[id] ?? zero;
+  const mark = (p) => (p.total && p.right === p.total ? 'filled' : p.tried ? 'half' : '');
+  const finished = lessons.filter((l) => mark(of(l.id)) === 'filled').length;
+  const nextLesson = lessons.find((l) => mark(of(l.id)) !== 'filled');
+%>
+<main id="main" class="container">
+  <h1>학습</h1>
+  <p class="text-soft">한 가지씩 읽고, 바로 빈칸을 채우고, 그다음에 많이 푸세요. 틀린 문제는 <a href="/notes">오답 노트</a>에 모입니다.</p>
+  <div class="toolbar">
+    <% if (nextLesson) { %><a class="btn btn-lg btn-ink" href="/learn/grammar/<%= nextLesson.id %>"><%= nextLesson.title %> <%= finished || of(nextLesson.id).tried ? '이어서 배우기' : '배우기' %></a><% } %>
+    <a class="btn btn-lg btn-outline-ink" href="/drill/lesson">배운 문제 섞어 풀기</a>
+    <span>문법 <strong><%= finished %></strong>/<%= lessons.length %>강 완료</span>
+  </div>
+  <div class="chip-row" role="group" aria-label="바로 가기">
+    <% [['grammar', '리딩 문법'], ['sort', '구분 퀴즈'], ['pair', '짝 맞추기'], ['types', '유형별 푸는 순서'], ['read', '끊어 읽기'], ['phrase', '관용어와 구문'], ['how', '파트별 푸는 방법']].forEach(([id, name]) => { %><button type="button" class="chip" data-jump="<%= id %>"><%= name %></button><% }) %>
+  </div>
+
+  <section class="section" id="grammar">
+    <h2>리딩 문법</h2>
+    <p class="text-soft">문장의 형식부터 관계대명사까지 순서대로 쌓입니다. 급하면 필요한 강의만 골라도 됩니다. 확인 문제를 모두 맞히면 칸이 칠해집니다.</p>
+    <% let n = 0; grammar.forEach((group) => { %>
+    <div class="lesson-group">
+      <div><h3><%= group.title %></h3><a href="/drill/lesson?tag=<%= group.id %>">섞어 풀기</a></div>
+      <ol class="lesson-list" start="<%= n + 1 %>">
+        <% group.lessons.forEach((l) => { n += 1; const p = of(l.id); %>
+        <li><a href="/learn/grammar/<%= l.id %>"><span class="unit-no"><%= n %></span><strong><%= l.title %></strong><span class="text-soft"><%= l.summary %></span><span class="lesson-mark"><%= p.tried ? `${p.right}/${p.total}` : '' %><i class="bubble <%= mark(p) %>" aria-hidden="true"></i></span></a></li>
+        <% }) %>
+      </ol>
+    </div>
+    <% }) %>
+  </section>
+
+  <section class="section" id="sort">
+    <h2>구분 퀴즈</h2>
+    <p class="text-soft">헷갈리는 것끼리 놓고 빠르게 가려냅니다. 해석하지 않고 단서만 보는 감을 만듭니다. <a href="/drill/lesson?tag=sorts">전부 섞어 풀기</a></p>
+    <div class="mode-rows">
+      <% sorts.forEach((s) => { const p = of(s.id); %><a href="/learn/sort/<%= s.id %>"><h3><%= s.title %></h3><p><%= s.summary %></p><span><%= p.tried ? `${p.right}/${p.total}` : `${s.items.length}문제` %></span></a><% }) %>
+    </div>
+  </section>
+
+  <section class="section" id="pair">
+    <h2>짝 맞추기</h2>
+    <p class="text-soft">반대말과 늘 함께 다니는 부사를 짝지어 외웁니다. 어휘 문제는 짝을 알면 바로 풀립니다.</p>
+    <div class="mode-rows">
+      <% pairs.forEach((s) => { const p = of(s.id); %><a href="/learn/pairs/<%= s.id %>"><h3><%= s.title %></h3><p><%= s.summary %></p><span><%= p.tried ? `${p.right}/${p.total}` : `${s.items.length}쌍` %></span></a><% }) %>
+    </div>
+  </section>
+
+  <section class="section" id="types">
+    <h2>유형별 푸는 순서</h2>
+    <p class="text-soft">보기를 보고 유형을 알아낸 뒤 정해진 순서대로 풉니다. 이게 나오면 무엇을 고르는지, 예외는 무엇인지 표로 정리했습니다.</p>
+    <div class="mode-rows">
+      <% types.forEach((t) => { %><a href="/learn/types/<%= t.id %>"><h3><%= t.title %></h3><p><%= t.summary %></p><span>규칙 <%= t.rules.length %>개</span></a><% }) %>
+    </div>
+  </section>
+
+  <section class="section" id="read">
+    <h2>긴 문장 끊어 읽기</h2>
+    <p class="text-soft">긴 문장에서 진짜 동사를 찾고, 덩어리로 끊어 앞에서부터 읽습니다.</p>
+    <a class="btn btn-lg btn-outline-ink" href="/learn/read"><%= chunks.reduce((n, g) => n + g.items.length, 0) %>문장 끊어 읽기</a>
+  </section>
+
+  <section class="section" id="phrase">
+    <h2>관용어와 구문</h2>
+    <p class="text-soft">하나씩 해석하면 틀리는 덩어리 표현입니다. 뜻을 가리고 외운 뒤 문제로 확인하세요.</p>
+    <div class="mode-rows">
+      <% phrases.forEach((g) => { const p = of(g.id); %><a href="/learn/phrases/<%= g.id %>"><h3><%= g.title %></h3><p><%= g.summary %></p><span><%= p.tried ? `${p.right}/${p.total}` : `${g.items.length}개` %></span></a><% }) %>
+    </div>
+  </section>
+  <section class="section" id="how">
+    <h2>파트별 푸는 방법</h2>
+    <p class="text-soft">문제를 풀기 전에 어디부터 볼지 정해 두면 시간이 줄어듭니다.</p>
+    <div class="mode-rows">
+      <% methods.forEach((m) => { %><a href="/learn/how/<%= m.id %>"><h3><%= m.title %></h3><p><%= m.summary %></p><span><%= m.example ? '예제 있음' : '' %></span></a><% }) %>
+    </div>
+  </section>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/learn.js'] }) %>

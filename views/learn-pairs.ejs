@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<% const set = place.item; %>
+<main id="main" class="container">
+  <a href="/learn">학습 목록</a>
+  <article class="lesson-page" id="pairs" data-id="<%= set.id %>" data-join="<%= set.join %>" data-next="<%= place.next ? place.next.href : '' %>" data-next-title="<%= place.next ? place.next.title : '' %>">
+    <h1><%= set.title %> 짝 맞추기</h1>
+    <p><%= set.guide %> <strong id="pair-count"></strong></p>
+    <section class="sheet" id="pair-result" hidden></section>
+    <div class="pair-board" id="pair-board"></div>
+    <ul class="result-list" id="pair-done" aria-live="polite"></ul>
+    <details class="mt-4">
+      <summary>전체 <%= set.items.length %>쌍 한눈에 보기</summary>
+      <%- include('partials/lesson-table', { table: [['짝', '뜻', '예문'], ...set.items.map(([a, b, ko, en]) => [`${a} ${set.join} ${b}`, ko, en])] }) %>
+    </details>
+  </article>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/pairs.js'] }) %>

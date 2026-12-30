@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main" class="container">
+  <a href="/learn">학습 목록</a>
+  <article class="lesson-page">
+    <h1>긴 문장 끊어 읽기</h1>
+    <p>문장마다 진짜 동사를 누르세요. 찾으면 덩어리마다 뜻과 역할이 나타납니다. 앞에서부터 덩어리 순서대로 읽으면 됩니다. <strong id="chunk-count" role="status">0/<%= chunks.reduce((n, g) => n + g.items.length, 0) %>문장</strong></p>
+    <% chunks.forEach((group) => { %>
+    <section>
+      <h2><%= group.title %></h2>
+      <p class="notice"><%= group.tip %></p>
+      <% group.items.forEach((s) => { %>
+      <div class="chunk-line">
+        <%- include('partials/speak', { say: s.chunks.map((c) => c[0]).join(' '), label: '문장 듣기' }) %>
+        <div>
+          <div class="chunk-row"><% s.chunks.forEach(([en, ko, role, why]) => { %><button type="button" class="chunk" data-role="<%= role %>" data-why="<%= why || '' %>"><span class="en" lang="en"><%= en %></span><small hidden><%= ko %><b><%= role %></b></small></button><% }) %></div>
+          <p class="chunk-note text-red" role="status"></p>
+          <p class="chunk-ko text-soft" hidden><%= s.ko %></p>
+        </div>
+      </div>
+      <% }) %>
+    </section>
+    <% }) %>
+    <div class="lesson-end"><a class="btn btn-lg btn-ink" href="/reading">리딩 문제 풀러 가기</a></div>
+  </article>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/chunks.js'] }) %>

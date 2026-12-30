@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<% const lesson = place.item; %>
+<main id="main" class="container">
+  <a href="/learn">학습 목록</a>
+  <article class="lesson-page">
+    <h1><%= place.number %>강. <%= lesson.title %></h1>
+    <p class="text-soft"><%= lesson.summary %></p>
+    <div class="step-bar" id="step-bar" hidden>
+      <div class="step-dots" id="step-dots"></div>
+      <span id="step-label"></span>
+      <button class="btn btn-sm btn-quiet" type="button" id="step-all"></button>
+    </div>
+    <% lesson.parts.forEach(([title, text, { table, examples } = {}]) => { %>
+    <section class="step" data-title="<%= title %>">
+      <h2><%= title %></h2>
+      <p><%= text %></p>
+      <% if (table) { %><%- include('partials/lesson-table', { table }) %><% } %>
+      <% if (examples) { %>
+      <ul class="example-list">
+        <% examples.forEach(([en, ko]) => { %><li><%- include('partials/speak', { say: plain(en), label: '예문 듣기' }) %><div><p class="en" lang="en"><%- include('partials/marked', { text: en }) %></p><p class="text-soft"><%= ko %></p></div></li><% }) %>
+      </ul>
+      <% } %>
+    </section>
+    <% }) %>
+    <section class="step" data-title="빈칸 채우기">
+      <h2>빈칸 채우기</h2>
+      <p>괄호 안의 단어를 알맞은 모양으로 쓰고 Enter를 누르세요. 괄호에 우리말이 있으면 그 뜻에 맞는 단어를 쓰면 됩니다.</p>
+      <ol class="blank-list" id="blanks">
+        <% lesson.blanks.map(blankOf).forEach((b) => { %><li><p class="en" lang="en"><%= b.before %><span data-answer="<%= b.answer %>" data-hint="<%= b.hint %>">(<%= b.hint %>)</span><%= b.after %></p><p class="text-soft"><%= b.translation %></p></li><% }) %>
+      </ol>
+      <div class="toolbar"><span id="blank-score" role="status"></span><button class="btn btn-quiet" type="button" id="blank-reveal" hidden>모르는 답 모두 보기</button></div>
+    </section>
+    <section class="step" data-title="시험에서는">
+      <h2>시험에서는</h2>
+      <dl class="ask-bait">
+        <dt>묻는 것</dt><dd><%= lesson.asks %></dd>
+        <dt>낚는 방법</dt><dd><%= lesson.bait %></dd>
+      </dl>
+      <div class="notice"><h3>이게 보이면</h3><ul><% lesson.exam.forEach((t) => { %><li><%= t %></li><% }) %></ul></div>
+      <div class="notice notice-red"><h3>자주 틀리는 곳</h3><ul><% lesson.traps.forEach((t) => { %><li><%= t %></li><% }) %></ul></div>
+      <p class="mt-3"><a href="/learn/types/<%= type.id %>"><%= type.title %> 문제 푸는 순서 보기</a></p>
+      <%- include('partials/lesson-end', { place, count: lesson.quiz.length }) %>
+      <p class="mt-3"><a href="/drill/grammar?tag=<%= encodeURIComponent(lesson.drill) %>">다 이해했다면 <%= lesson.drill %> 문제를 20개씩 이어 풀기</a></p>
+    </section>
+    <div class="step-nav" id="step-nav" hidden>
+      <button class="btn btn-lg btn-quiet" type="button" id="step-back">이전 단계</button>
+      <button class="btn btn-lg btn-ink" type="button" id="step-next">다음</button>
+    </div>
+  </article>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/study.js', '/js/lesson.js'] }) %>
