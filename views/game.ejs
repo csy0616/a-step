@@ -1,0 +1,6 @@
+<%- include('partials/header', { bodyClass: 'focus-mode' }) %>
+<main id="main" class="quiz quiz-wide">
+  <header class="quiz-head"><a class="btn btn-quiet" href="/games">그만하기</a><h1><%= game.name %></h1><span class="match-time" id="stage-name"></span></header>
+  <section class="sheet question" id="game" data-id="<%= game.id %>" aria-live="polite"><p class="text-soft">불러오는 중입니다.</p></section>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/games.js'] }) %>
