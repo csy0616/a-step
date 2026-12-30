@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main" class="container">
+  <h1>단어장</h1>
+  <form class="toolbar" method="get" action="/words">
+    <input class="form-control search" type="search" name="q" value="<%= q %>" placeholder="영어나 뜻으로 찾기" aria-label="단어 찾기">
+    <select class="form-select w-auto" name="filter" aria-label="보기">
+      <% [['all', '전체'], ['wrong', '틀린 단어'], ['mastered', '외운 단어']].forEach(([v, n]) => { %><option value="<%= v %>" <%= v === filter ? 'selected' : '' %>><%= n %></option><% }) %>
+    </select>
+    <button class="btn btn-ink">찾기</button>
+    <span class="text-soft"><%= words.length %>개</span>
+  </form>
+  <p id="voice-notice" class="notice" hidden>이 브라우저에는 영어 음성이 없어 소리가 나지 않습니다. Chrome이나 Edge에서 열어 보세요.</p>
+  <% if (!words.length) { %><p><%= filter === 'wrong' && !q ? '아직 틀린 단어가 없습니다. 섞어 풀기를 시작하면 여기에 모입니다.' : filter === 'mastered' && !q ? '복습에서 여러 날에 걸쳐 맞힌 단어가 여기에 모입니다.' : '찾는 단어가 없습니다. 철자나 뜻을 바꿔 보세요.' %></p><% } %>
+  <ol class="word-list" id="word-list">
+    <% words.forEach((w) => { %>
+    <li>
+      <button class="speak" data-say="<%= w.term %>" aria-label="<%= w.term %> 듣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" /></svg></button>
+      <div class="word-main"><span class="term en" lang="en"><%= w.term %></span><span class="meaning"><%= w.meaning %></span></div>
+      <div class="word-ex"><p class="en" lang="en"><%= w.example_en %></p><p class="text-soft"><%= w.example_ko %></p></div>
+      <span class="word-tag"><% if (w.wrong_count) { %><span class="text-red"><%= w.wrong_count %>번 틀림</span><% } else if (w.tsl_rank) { %>빈출 <%= w.tsl_rank %>위<% } %></span>
+    </li>
+    <% }) %>
+  </ol>
+</main>
+<%- include('partials/footer') %>
+<%- include('partials/scripts', { scripts: ['/js/study.js'] }) %>

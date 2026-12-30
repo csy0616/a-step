@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main" class="container narrow">
+  <h1><%= title %></h1>
+  <% if (page === 'signup' && user && user.is_guest) { %><p>지금까지 체험한 기록이 새 계정으로 옮겨집니다.</p><% } %>
+  <% if (error) { %><p class="notice notice-red" role="alert"><%= error %></p><% } %>
+  <form method="post" action="/<%= page %>" class="stack">
+    <div>
+      <label class="form-label" for="username">아이디</label>
+      <input class="form-control" id="username" name="username" value="<%= username %>" autocomplete="username" required minlength="4" maxlength="20">
+      <% if (page === 'signup') { %><div class="form-text">영문, 숫자, 밑줄로 4~20자</div><% } %>
+    </div>
+    <div>
+      <label class="form-label" for="password">비밀번호</label>
+      <input class="form-control" id="password" name="password" type="password" autocomplete="<%= page === 'login' ? 'current-password' : 'new-password' %>" required <% if (page === 'signup') { %>minlength="8"<% } %>>
+      <% if (page === 'signup') { %><div class="form-text">8자 이상</div><% } %>
+    </div>
+    <button class="btn btn-ink btn-lg"><%= title %></button>
+  </form>
+  <% if (page === 'login') { %><p class="mt-4">처음이신가요? <a href="/signup">회원가입</a></p><% } else { %><p class="mt-4">이미 계정이 있나요? <a href="/login">로그인</a></p><% } %>
+</main>
+<%- include('partials/scripts') %>

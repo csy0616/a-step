@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main" class="container">
+  <%- include('partials/stage-head') %>
+  <article class="lesson">
+    <% if (stage.id === 'listening') { %>
+    <h2><%= unit.listening_focus %></h2>
+    <p class="rule"><%= unit.listening_tip %></p>
+    <p>질문을 듣고 답하기 6문제와 대화 또는 담화 3문제가 나옵니다. 문제마다 말하는 사람과 발음이 달라집니다.</p>
+    <a class="btn btn-lg btn-ink" href="/unit/<%= unit.unit_no %>/listening/test">9문제 풀기</a>
+    <p class="text-soft mt-2">8개 이상 맞히면 통과. 소리를 켜 주세요.</p>
+    <% } else { %>
+    <h2>듣고 문장 만들기</h2>
+    <p class="rule">이 단원 단어가 들어간 문장을 듣고, 흩어진 단어를 순서대로 눌러 문장을 만듭니다.</p>
+    <a class="btn btn-lg btn-ink" href="/unit/<%= unit.unit_no %>/sentences/test">8문장 만들기</a>
+    <p class="text-soft mt-2">7개 이상 맞히면 통과. 할 때마다 다른 문장이 나옵니다.</p>
+    <% } %>
+  </article>
+</main>
+<%- include('partials/scripts') %>

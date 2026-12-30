@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main">
+  <section class="container hero">
+    <div class="hero-copy">
+      <h1>며칠 만에 끝낼지는 내가 정하고, 문제는 쉴 새 없이 나온다</h1>
+      <p class="lead">토익 단어, 문법, 리스닝과 오픽 말하기를 7,000문제로 섞었습니다. 10문제를 풀 때마다 양이 한 마리씩 들어옵니다.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <form method="post" action="/guest"><button class="btn btn-lg btn-ink">가입 없이 시작하기</button></form>
+        <a class="btn btn-lg btn-outline-ink" href="/signup">회원가입</a>
+      </div>
+    </div>
+    <div class="sheet hero-sheet" id="demo" aria-live="polite"></div>
+  </section>
+
+  <section class="container section">
+    <h2>기간을 정하면 하루 분량이 나옵니다</h2>
+    <div class="planner" data-total="<%= totalStages %>">
+      <label for="days"><output id="days-out">14</output>일 안에 끝내기</label>
+      <input class="form-range" type="range" id="days" min="<%= minDays %>" max="<%= maxDays %>" value="14">
+      <p id="plan-out" class="mb-0"></p>
+    </div>
+    <p class="text-soft">하루를 놓치면 남은 날에 다시 나눕니다. 계획표를 새로 짤 일이 없습니다.</p>
+  </section>
+
+  <section class="container section">
+    <h2>지루해지기 전에 방식이 바뀝니다</h2>
+    <dl class="mode-list">
+      <div><dt>목표 점검</dt><dd>받고 싶은 토익 점수와 오픽 레벨을 고르면, 거기에 필요한 시간과 감각을 지금 실력과 하나씩 견줘 줍니다.</dd></div>
+      <div><dt>먼저 배우기</dt><dd>파트별 푸는 방법, 리딩 문법 48강, 헷갈리는 것 가려내는 구분 퀴즈로 감을 잡고, 틀린 문제는 오답 노트에 모읍니다.</dd></div>
+      <div><dt>섞어 풀기</dt><dd>두세 문제마다 유형이 바뀝니다. 뜻, 빈칸, 받아쓰기, 문장 만들기, 듣고 답하기가 끝없이 나옵니다.</dd></div>
+      <div><dt>60초 몰이</dt><dd>1분 동안 몇 마리를 모는지 겨룹니다. 연속으로 맞히면 점수가 최대 4배입니다.</dd></div>
+      <div><dt>늑대 피하기</dt><dd>목숨은 세 개, 제한 시간은 점점 짧아집니다.</dd></div>
+      <div><dt>리딩 시간 훈련</dt><dd>한 문제에 몇 초를 쓰는지 재고, 75분 안에 몇 번까지 갈 수 있는지 알려 줍니다.</dd></div>
+      <div><dt>영국과 뉴질랜드 발음</dt><dd>실제 사람의 녹음으로 듣고, 2배속까지 한 계단씩 올라갑니다.</dd></div>
+      <div><dt>오픽 답변 만들기</dt><dd>말하는 동안 맞은 단어와 연결어가 바로 켜집니다. 힌트를 줄여 가며 혼자 말할 수 있게 됩니다.</dd></div>
+      <div><dt>짝맞추기</dt><dd>영어와 뜻 여덟 쌍을 가장 빨리 짝지어 보세요.</dd></div>
+    </dl>
+  </section>
+</main>
+<%- include('partials/footer') %>
+<%- include('partials/scripts', { scripts: ['/js/landing.js'] }) %>

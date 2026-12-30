@@ -1,0 +1,92 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<%
+  const slots = Math.ceil(user.daily_goal / 10);
+  const sheep = Math.min(slots, Math.floor(stats.today.answered / 10));
+  const left = Math.max(0, plan.quota - plan.passedToday);
+  const max = Math.max(...stats.week.map((d) => d.answered), 1);
+%>
+<main id="main" class="container">
+  <section class="today-top">
+    <div>
+      <h1>
+        <% if (!plan.next) { %>모든 단계를 통과했습니다
+        <% } else if (left > 0) { %>오늘 남은 단계 <%= left %>개
+        <% } else { %>오늘 분량을 끝냈습니다<% } %>
+      </h1>
+      <p class="text-soft">
+        <% if (plan.overdue) { %>정한 <%= user.plan_days %>일이 지났습니다. <a href="/plan">기간을 다시 정하면</a> 하루 분량이 줄어듭니다.
+        <% } else { %><%= user.plan_days %>일 계획 중 <%= plan.dayNo %>일째이고, 전체 <%= plan.totalStages %>단계 중 <%= plan.passedCount %>단계를 통과했습니다.<% } %>
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <% if (plan.next) { %><a class="btn btn-lg btn-ink" href="/unit/<%= plan.next.unit %>/<%= plan.next.id %>"><%= unitTitles[plan.next.unit - 1] %>: <%= plan.next.name %> 시작하기</a><% } %>
+        <a class="btn btn-lg <%= plan.next ? 'btn-outline-ink' : 'btn-ink' %>" href="/drill/mix">섞어 풀기</a>
+        <% if (stats.due > 0) { %><a class="btn btn-lg btn-outline-red" href="/drill/review">복습 <%= stats.due %>개</a><% } %>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>연속 학습</dt><dd><%= stats.streak %>일</dd></div>
+      <div><dt>외운 단어</dt><dd><%= stats.mastered %>개</dd></div>
+      <div><dt>레벨 <%= stats.level.number %></dt><dd><%= stats.level.name %></dd></div>
+    </dl>
+  </section>
+
+  <p class="notice routine-call">
+    <% if (routine.finished) { %>오늘 아침 루틴을 끝냈습니다. 연속 <%= routine.streak %>일째입니다. <a href="/mock">모의고사 보기</a>
+    <% } else { %>아침 루틴 <%= routine.steps.filter((x) => x.done).length %>/<%= routine.steps.length %>칸<% if (routine.streak) { %>, 연속 <%= routine.streak %>일<% } %>. <a href="/routine/<%= routine.next.id %>"><%= routine.next.name %> 시작하기</a><% } %>
+  </p>
+
+  <section class="pasture" aria-label="오늘 푼 문제">
+    <div class="pasture-head">
+      <h2>오늘 <%= stats.today.answered.toLocaleString('ko-KR') %>문제</h2>
+      <p>목표 <%= user.daily_goal.toLocaleString('ko-KR') %>문제, 10문제마다 양 한 마리</p>
+    </div>
+    <div class="pen <%= slots > 30 ? 'pen-small' : '' %>">
+      <% for (let i = 0; i < slots; i += 1) { %><% if (i < sheep) { %><svg class="sheep-icon" aria-hidden="true"><use href="#sheep"/></svg><% } else { %><i class="slot"></i><% } %><% } %>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>목표 점검</h2>
+    <% if (!report.toeic && !report.opic) { %>
+    <p>받고 싶은 토익 점수나 오픽 레벨을 고르면, 필요한 시간과 감각을 지금 실력과 견줘 드립니다. <a href="/plan">목표 고르기</a></p>
+    <% } else { %>
+    <p><% if (report.toeic) { %>토익 <strong><%= report.toeic.goal.score %>점</strong> 점검 <%= report.toeicCount.total %>개 중 <%= report.toeicCount.done %>개 통과<% } %><%= report.toeic && report.opic ? ', ' : '' %><% if (report.opic) { %>오픽 <strong><%= report.opic.goal.level %></strong> 점검 <%= report.opicCount.total %>개 중 <%= report.opicCount.done %>개 통과<% } %>. <a href="/goal">전체 보기</a></p>
+    <div class="mode-rows">
+      <% [...report.toeicNext, ...report.opicNext].slice(0, 4).forEach((x) => { %><a href="<%= x.href %>"><h3><%= x.name %></h3><p><%= x.what %></p><span><%= x.now ? `${x.now}, 목표 ${x.need}` : `목표 ${x.need}` %></span></a><% }) %>
+    </div>
+    <% } %>
+  </section>
+
+  <section class="section">
+    <h2>진도 답안지</h2>
+    <p class="text-soft">칸을 누르면 그 단계로 갑니다. 한 단원을 모두 칠하면 다음 단원이 열립니다.</p>
+    <div class="table-responsive">
+      <table class="omr">
+        <thead><tr><th scope="col">단원</th><% stages.forEach((s) => { %><th scope="col"><%= s.name %></th><% }) %></tr></thead>
+        <tbody>
+        <% plan.units.forEach((u) => { %>
+          <tr class="<%= u.unlocked ? '' : 'locked' %>">
+            <th scope="row"><span class="unit-no"><%= u.no %></span> <%= unitTitles[u.no - 1] %></th>
+            <% u.stages.forEach((s) => {
+              const state = s.passed ? '통과' : s.tried ? `최고 ${s.score}/${s.total}` : '아직'; const isNext = plan.next && s.unit === plan.next.unit && s.id === plan.next.id; %>
+            <td><% if (u.unlocked) { %><a class="bubble <%= s.passed ? 'filled' : s.tried ? 'half' : '' %> <%= isNext ? 'next' : '' %>" href="/unit/<%= u.no %>/<%= s.id %>" aria-label="<%= unitTitles[u.no - 1] %> <%= s.name %>, <%= state %>" title="<%= state %>"></a><% } else { %><span class="bubble" role="img" aria-label="잠김"></span><% } %></td>
+            <% }) %>
+          </tr>
+        <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>최근 7일</h2>
+    <ol class="week">
+      <% stats.week.forEach((d) => { %>
+      <li><span class="bar-num"><%= d.answered %></span><span class="bar" data-height="<%= Math.round((d.answered / max) * 100) %>"></span><span><%= Number(d.date.slice(5, 7)) %>/<%= Number(d.date.slice(8)) %></span></li>
+      <% }) %>
+    </ol>
+  </section>
+</main>
+<%- include('partials/footer') %>
+<%- include('partials/scripts', { scripts: ['/js/today.js'] }) %>

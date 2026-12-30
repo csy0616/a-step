@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main" class="container">
+  <%- include('partials/stage-head') %>
+  <article class="lesson">
+    <h2><%= lesson.title %></h2>
+    <p class="rule"><%= lesson.rule_ko %></p>
+    <ul><% lesson.points.forEach((p) => { %><li><%= p %></li><% }) %></ul>
+    <div class="example"><p class="en" lang="en"><%= lesson.example[0] %></p><p class="mb-0"><%= lesson.example[1] %></p></div>
+    <p><strong>자주 틀리는 곳:</strong> <%= lesson.trap %></p>
+    <p><strong>더 자세히:</strong> <% lessons.forEach((l, i) => { %><%= i ? ', ' : '' %><a href="/learn/grammar/<%= l.id %>"><%= l.title %></a><% }) %></p>
+    <a class="btn btn-lg btn-ink" href="/unit/<%= unit.unit_no %>/grammar/test">10문제 풀기</a>
+    <p class="text-soft mt-2">8개 이상 맞히면 통과</p>
+  </article>
+</main>
+<%- include('partials/scripts') %>

@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main" class="container">
+  <%- include('partials/stage-head') %>
+  <h2><%= topic.topic %></h2>
+  <p>세 질문에 20초 이상씩 답하면 통과합니다. 목표는 한 질문에 60초입니다.</p>
+  <section class="patterns">
+    <h3>먼저 입에 붙일 문장</h3>
+    <ul>
+      <% topic.patterns.forEach(([en, ko]) => { %>
+      <li><button class="speak" data-say="<%= en %>" aria-label="듣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" /></svg></button><div><p class="en mb-0" lang="en"><%= en %></p><p class="text-soft mb-0"><%= ko %></p></div></li>
+      <% }) %>
+    </ul>
+  </section>
+  <label class="form-check mb-4"><input class="form-check-input" type="checkbox" id="use-transcript"> 말한 내용을 글로 받아쓰기 <span class="text-soft">(Chrome과 Edge에서만 되며, 음성이 브라우저 회사 서버로 전송됩니다)</span></label>
+  <p id="speak-status" class="notice" role="status" hidden></p>
+  <% prompts.forEach((p, i) => { %>
+  <section class="prompt" data-prompt="<%= p.id %>" data-question="<%= p.question_en %>">
+    <h3><%= i + 1 %>. <%= p.kind %> <span class="done-mark" <%= p.best_seconds >= 20 ? '' : 'hidden' %>>완료</span></h3>
+    <div class="toolbar">
+      <button class="btn btn-outline-ink" data-act="listen">질문 듣기</button>
+      <button class="btn btn-quiet" data-act="show">질문 글로 보기</button>
+      <button class="btn btn-red" data-act="record">답변 시작</button>
+    </div>
+    <div class="question-text" hidden><p class="en" lang="en"><%= p.question_en %></p><p class="text-soft"><%= p.question_ko %></p></div>
+    <p class="text-soft">힌트: <%= p.tip %></p>
+    <div class="recording" hidden><span class="rec-time">0초</span><div class="rec-track"><span></span></div><button class="btn btn-ink" data-act="stop">답변 끝내기</button></div>
+    <p class="live-text en" lang="en"></p>
+    <div class="after" hidden>
+      <p class="after-stats"></p>
+      <audio controls hidden></audio>
+      <h4>예시 답변</h4>
+      <p class="en sample" lang="en"><%= p.sample_en %></p>
+      <button class="btn btn-sm btn-outline-ink" data-act="sample">예시 답변 듣기</button>
+    </div>
+  </section>
+  <% }) %>
+  <p id="stage-done" class="notice" <%= unitPlan.stages.find((s) => s.id === 'speaking').passed ? '' : 'hidden' %>>말하기를 통과했습니다. <a href="/today">다음 단계 보기</a></p>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/speaking.js'] }) %>

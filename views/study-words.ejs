@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main" class="container">
+  <%- include('partials/stage-head') %>
+  <div class="toolbar">
+    <button class="btn btn-outline-ink" id="play-all">전체 이어 듣기</button>
+    <button class="btn btn-outline-ink" id="hide-meaning" aria-pressed="false">뜻 가리기</button>
+    <a class="btn btn-ink" href="/unit/<%= unit.unit_no %>/<%= stage.id %>/test">20문제 시험 보기</a>
+    <span class="text-soft">16개 이상 맞히면 통과</span>
+  </div>
+  <p id="voice-notice" class="notice" hidden>이 브라우저에는 영어 음성이 없어 소리가 나지 않습니다. Chrome이나 Edge에서 열어 보세요.</p>
+  <ol class="word-list" id="word-list">
+    <% words.forEach((w) => { %>
+    <li>
+      <button class="speak" data-say="<%= w.term %>" aria-label="<%= w.term %> 듣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" /></svg></button>
+      <div class="word-main"><span class="term en" lang="en"><%= w.term %></span><button class="meaning" type="button"><span><%= w.meaning %></span></button></div>
+      <div class="word-ex"><p class="en" lang="en"><%= w.example_en %></p><p class="text-soft"><%= w.example_ko %></p></div>
+      <button class="speak" data-say="<%= w.example_en %>" aria-label="예문 듣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" /></svg></button>
+    </li>
+    <% }) %>
+  </ol>
+  <a class="btn btn-lg btn-ink" href="/unit/<%= unit.unit_no %>/<%= stage.id %>/test">20문제 시험 보기</a>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/study.js'] }) %>
