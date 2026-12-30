@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<%
+  const link = (v, g) => `/notes?${[v === 'cleared' ? 'view=cleared' : '', g ? `group=${g}` : ''].filter(Boolean).join('&')}`.replace(/\?$/, '');
+  const top = groups[0];
+  const common = reasons.filter((r) => r.count).sort((a, b) => b.count - a.count)[0];
+%>
+<main id="main" class="container">
+  <h1>오답 노트</h1>
+  <p class="text-soft">어디서 풀든 틀린 문제는 여기에 저절로 모입니다. 두 번 이어서 맞히면 정리됨으로 옮겨집니다.</p>
+  <div class="chip-row">
+    <a class="chip <%= view === 'open' ? 'on' : '' %>" href="/notes">다시 풀 문제 <small><%= open %></small></a>
+    <a class="chip <%= view === 'cleared' ? 'on' : '' %>" href="/notes?view=cleared">정리됨 <small><%= cleared %></small></a>
+  </div>
+  <% if (!groups.length) { %>
+  <section class="notice mt-4"><p class="mb-0"><% if (view === 'cleared') { %>아직 정리한 문제가 없습니다. 틀린 문제를 두 번 이어서 맞히면 여기로 옵니다.<% } else { %>다시 풀 문제가 없습니다. <a href="/drill/grammar">문법 양치기</a>를 한 판 풀면 틀린 문제가 여기에 모입니다.<% } %></p></section>
+  <% } else { %>
+  <% if (view === 'open') { %>
+  <p class="mt-4">가장 많이 틀린 유형은 <strong><%= top.title %></strong>, <%= top.count %>문제입니다.<% if (common) { %> 틀린 이유는 "<%= common.name %>"가 가장 많습니다.<% } %></p>
+  <% } %>
+  <div class="chip-row" aria-label="유형 고르기">
+    <a class="chip <%= group ? '' : 'on' %>" href="<%= link(view, '') %>">전체</a>
+    <% groups.forEach((g) => { %><a class="chip <%= group === g.id ? 'on' : '' %>" href="<%= link(view, g.id) %>"><%= g.title %> <small><%= g.count %></small></a><% }) %>
+  </div>
+  <% if (view === 'open') { %><div class="toolbar"><a class="btn btn-lg btn-ink" href="/drill/notes<%= group ? `?tag=${group}` : '' %>"><%= Math.min(total, 20) %>문제 다시 풀기</a></div><% } %>
+  <p id="note-status" class="note-status" role="status"></p>
+  <ul class="note-list">
+    <% notes.forEach((n) => { const r = n.resolved; const isWord = r.kind === 'word'; %>
+    <li class="note-item" data-kind="<%= n.kind %>" data-id="<%= n.item_id %>">
+      <p class="note-meta"><%= n.group.title %>, <%= daysAgo(n.wrong_on) %>, <%= n.wrong_count %>번 틀림</p>
+      <p class="q-prompt <%= /[가-힣]/.test(r.item.prompt) ? '' : 'en' %>"><%= isWord ? r.item.term : r.item.prompt %></p>
+      <p><span class="note-label">정답</span> <strong class="en"><%= r.answer %></strong></p>
+      <p><span class="note-label">내 답</span> <% if (n.given === null) { %>답하지 못함<% } else { %><s class="en"><%= n.given %></s><% } %></p>
+      <% if (r.explanation) { %><p class="clue"><%= r.explanation %></p><% } %>
+      <% if (r.example) { %><p class="en" lang="en"><%= r.example.en %></p><p class="text-soft"><%= r.example.ko %></p><% } %>
+      <%- include('partials/guide', { guide: r.guide, given: n.given }) %>
+      <% if (r.script) { %><details><summary><%= r.script.title %></summary><% r.script.lines.forEach((t) => { %><p class="en" lang="en"><%= t %></p><% }) %><% r.script.ko.split('\n').forEach((t) => { %><p class="text-soft"><%= t %></p><% }) %></details><% } %>
+      <div class="note-edit">
+        <div class="segment" role="group" aria-label="틀린 이유"><% Object.entries(REASONS).forEach(([id, name]) => { %><button type="button" data-reason="<%= id %>" aria-pressed="<%= n.reason === id %>"><%= name %></button><% }) %></div>
+        <textarea class="form-control" rows="2" maxlength="300" aria-label="메모" placeholder="다음에 이 문제를 보면 무엇부터 볼지 적어 두세요."><%= n.memo || '' %></textarea>
+        <button type="button" class="btn btn-sm btn-outline-ink" data-clear="<%= n.isCleared ? 0 : 1 %>"><%= n.isCleared ? '다시 풀 문제로' : '정리됨으로 옮기기' %></button>
+      </div>
+    </li>
+    <% }) %>
+  </ul>
+  <% if (total > notes.length) { %><p class="text-soft">최근 <%= notes.length %>개만 보여 드립니다. 유형을 고르면 나머지도 볼 수 있습니다.</p><% } %>
+  <% } %>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/notes.js'] }) %>
