@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<%
+  const { steps, streak, next, finished, days, golden } = routine;
+  const total = steps.reduce((sum, s) => sum + s.minutes, 0);
+  const weekday = (d) => '일월화수목금토'[new Date(`${d}T00:00:00Z`).getUTCDay()];
+%>
+<main id="main" class="container">
+  <section class="today-top">
+    <div>
+      <h1><% if (finished) { %>오늘 루틴 완료, 연속 <%= streak %>일째<% } else if (streak) { %><%= streak %>일 이어 왔습니다<% } else { %>오늘부터 하루 한 판<% } %></h1>
+      <p class="text-soft"><% if (finished) { %>내일 아침에는 새 단어와 새 문제가 나옵니다. 더 하고 싶으면 모의고사나 양치기로 이어 가세요.<% } else { %>네 칸에 약 <%= total %>분. 바쁜 날은 단어 시험 한 칸만 해도 연속 기록이 이어집니다.<% } %></p>
+      <% if (next) { %><a class="btn btn-lg btn-ink" href="/routine/<%= next.id %>"><%= next.name %> 시작하기</a>
+      <% } else { %><a class="btn btn-lg btn-ink" href="/mock">모의고사 보러 가기</a><% } %>
+    </div>
+  </section>
+
+  <ol class="station-list">
+    <% steps.forEach((s) => { %>
+    <li class="<%= s.done ? 'done' : s === next ? 'now' : '' %>">
+      <a href="/routine/<%= s.id %>">
+        <svg class="sheep-icon <%= s.done ? (finished ? 'golden' : '') : 'lost' %>" aria-hidden="true"><use href="#sheep"/></svg>
+        <span class="station-text"><strong><%= s.name %></strong><span><%= s.what %></span></span>
+        <span class="station-state"><% if (s.done) { %><%= s.done.correct %>/<%= s.done.total %><% } else { %>약 <%= s.minutes %>분<% } %></span>
+      </a>
+    </li>
+    <% }) %>
+  </ol>
+
+  <section class="section">
+    <h2>최근 2주</h2>
+    <p class="text-soft">칸의 높이는 그날 끝낸 칸 수입니다. 노란 날은 네 칸을 다 한 날이고, 지금까지 <%= golden %>번입니다.</p>
+    <ol class="day-strip">
+      <% days.forEach((d) => { %><li class="n<%= d.count %>" aria-label="<%= d.date %>, <%= d.count %>칸"><i></i><small><%= weekday(d.date) %></small></li><% }) %>
+    </ol>
+  </section>
+</main>
+<%- include('partials/scripts') %>

@@ -1,0 +1,21 @@
+<%- include('partials/header', { bodyClass: 'focus-mode' }) %>
+<main id="main" class="quiz">
+  <header class="quiz-head">
+    <a class="btn btn-quiet" href="/routine">그만하기</a>
+    <h1><%= title %></h1>
+    <button class="btn btn-quiet" id="all">이어 듣기</button>
+  </header>
+  <p class="text-soft">먼저 소리 내어 따라 읽으세요. 바로 다음에 이 문장들로 문장 만들기와 빈칸 문제가 나옵니다.</p>
+  <ol class="sentence-cards">
+    <% words.forEach((w) => { %>
+    <li>
+      <p class="en" lang="en" data-say="<%= w.example_en %>"><%= w.example_en %></p>
+      <p class="text-soft"><%= w.example_ko %></p>
+      <p class="small"><strong class="en" lang="en"><%= w.term %></strong> <%= w.meaning %></p>
+      <button class="btn btn-sm btn-outline-ink" data-play>듣기</button>
+    </li>
+    <% }) %>
+  </ol>
+  <a class="btn btn-lg btn-ink" href="/routine/sentences?go=1">다 읽었어요, 문제 풀기</a>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/routine.js'] }) %>
