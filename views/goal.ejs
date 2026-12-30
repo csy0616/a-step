@@ -1,0 +1,78 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<%
+  const { toeic, opic, toeicCount, opicCount, toeicNext, opicNext } = report;
+  const hour = (h) => { const m = Math.round((h * 60) / 5) * 5; return [m >= 60 ? `${Math.floor(m / 60)}시간` : '', m % 60 ? `${m % 60}분` : ''].filter(Boolean).join(' ') || '5분'; };
+  const names = (list) => list.map((x) => x.name).join(', ');
+  const area = (id) => toeic.items.filter((x) => x.area === id);
+%>
+<main id="main" class="container">
+  <h1>목표 점검</h1>
+  <% if (!toeic && !opic) { %>
+  <p>받고 싶은 토익 점수나 오픽 레벨을 고르면, 거기에 필요한 시간과 감각을 하나씩 지금 실력과 견줘 드립니다.</p>
+  <a class="btn btn-lg btn-ink" href="/plan">목표 고르기</a>
+  <% } else { %>
+  <p class="text-soft">문제를 풀면 지금 기록이 저절로 바뀝니다. 목표를 넘기면 칸이 칠해집니다. <a href="/plan">목표와 계획 바꾸기</a></p>
+  <% } %>
+
+  <% if (toeic) { %>
+  <section class="section">
+    <h2>토익 <%= toeic.goal.score %>점</h2>
+    <p><%= toeic.goal.focus %></p>
+    <dl class="goal-numbers">
+      <div><dt>통과한 점검</dt><dd><%= toeicCount.done %>/<%= toeicCount.total %></dd></div>
+      <div><dt>리스닝 정답</dt><dd>약 <%= toeic.goal.correct[0] %>개</dd></div>
+      <div><dt>리딩 정답</dt><dd>약 <%= toeic.goal.correct[1] %>개</dd></div>
+      <% if (toeic.time) { %><div><dt>공부 시간</dt><dd>약 <%= toeic.time.hours %>시간</dd></div><% } %>
+    </dl>
+    <% if (toeicNext.length) { %><p class="notice">먼저 할 것: <strong><%= names(toeicNext) %></strong></p><% } else { %><p class="notice">점검을 모두 통과했습니다. <a href="/reading/long">긴 실전</a>으로 시간까지 확인하세요.</p><% } %>
+
+    <h3 class="mt-4">시험 시간</h3>
+    <p>리딩 75분에 <strong><%= toeic.plan.attempt %>문제</strong>를 풉니다.<% if (toeic.plan.guess) { %> 나머지 <%= toeic.plan.guess %>문제는 읽지 말고 한 글자로 찍습니다.<% } %></p>
+    <%- include('partials/goal-rows', { items: area('time') }) %>
+    <h3>리딩 감각</h3>
+    <%- include('partials/goal-rows', { items: area('reading') }) %>
+    <h3>리스닝 감각</h3>
+    <%- include('partials/goal-rows', { items: area('listening') }) %>
+
+    <h3>공부 시간</h3>
+    <% if (toeic.time) { const t = toeic.time; %>
+    <p>지금 점수에서 <%= toeic.goal.score %>점까지 보통 <strong>약 <%= t.hours %>시간</strong>이 걸립니다. <% if (t.perDay > 10) { %>정한 <%= user.plan_days %>일 안에는 다 채울 수 없는 양입니다. 하루 3시간씩 하면 약 <strong><%= Math.ceil(t.hours / 3) %>일</strong>이니, 이번 기간에는 위에서 모자란 것부터 골라 하고 점수를 한 단계씩 올려 잡으세요.<% } else { %><%= user.plan_days %>일로 나누면 하루 <strong><%= hour(t.perDay) %></strong>입니다.<% } %></p>
+    <p>지금 정한 하루 <%= user.daily_goal.toLocaleString('ko-KR') %>문제는 해설까지 읽으면 <%= hour(t.planned) %>쯤 걸립니다. 이만큼씩 하면 약 <%= t.daysAtPlan.toLocaleString('ko-KR') %>일이 필요합니다.</p>
+    <% } else if (user.toeic_now) { %>
+    <p>지금 점수가 이미 목표 근처입니다. 점검에서 모자란 것만 채우세요.</p>
+    <% } else { %>
+    <p><a href="/plan">지금 점수를 고르면</a> 목표까지 걸리는 시간을 알려 드립니다. 점수를 모르면 <a href="/reading/mini">미니 실전</a>부터 풀어 보세요.</p>
+    <% } %>
+    <details><summary>이 숫자는 어디서 왔나요?</summary>
+      <p class="mt-2">정답 수를 점수로 바꾸는 공식 표는 공개되지 않고 시험마다 달라서, 여러 환산표를 보고 잡은 어림값입니다. 공부 시간은 옥스퍼드 대학 출판부의 TOEIC 교사용 안내서에 실린 표이며, 영어 공부 전체를 두고 잰 시간이라 시험 요령만 익힐 때보다 깁니다. 파트별 속도, 정답률, 단어 수, 배속은 그 정답 수를 채우도록 이 사이트가 정한 연습 목표입니다. 통과했다고 점수가 보장되지는 않습니다.</p>
+    </details>
+  </section>
+  <% } %>
+
+  <% if (opic) { %>
+  <section class="section">
+    <h2>오픽 <%= opic.goal.level %></h2>
+    <p><%= opic.goal.focus %></p>
+    <dl class="goal-numbers">
+      <div><dt>통과한 점검</dt><dd><span id="opic-done"><%= opicCount.done %></span>/<%= opicCount.total %></dd></div>
+      <div><dt>답변 하나</dt><dd><%= opic.goal.seconds %>초 이상</dd></div>
+      <div><dt>첫마디</dt><dd><%= opic.goal.firstMs / 1000 %>초 안에</dd></div>
+    </dl>
+    <% if (opicNext.length) { %><p class="notice">먼저 할 것: <strong><%= names(opicNext) %></strong></p><% } %>
+    <h3 class="mt-4">말하기 시간과 감각</h3>
+    <p class="text-soft">답변 길이, 첫마디, 연결어는 최근 답변 20개의 평균입니다.</p>
+    <%- include('partials/goal-rows', { items: opic.items }) %>
+    <h3>스스로 점검하기</h3>
+    <p class="text-soft">기계가 재기 어려운 것입니다. 답변을 녹음해 들어 보고 표시하세요.</p>
+    <ul class="self-checks" id="self-checks">
+      <% opic.checks.forEach((c) => { %><li><label><input class="form-check-input" type="checkbox" data-check="<%= c.id %>" <%= c.isDone ? 'checked' : '' %>><%= c.text %></label></li><% }) %>
+    </ul>
+    <p id="check-status" class="text-red" role="status"></p>
+    <details><summary>이 숫자는 어디서 왔나요?</summary>
+      <p class="mt-2">오픽은 점수가 아니라 말하는 방식으로 레벨을 정하고, 답변 길이나 연결어 수의 공식 기준은 없습니다. 레벨 설명은 ACTFL 말하기 기준을 풀어 쓴 것이고, 초와 개수는 이 사이트가 정한 연습 목표입니다. 필요한 공부 시간도 믿을 만한 자료가 없어 적지 않았습니다.</p>
+    </details>
+  </section>
+  <% } %>
+</main>
+<%- include('partials/scripts', { scripts: opic ? ['/js/goal.js'] : [] }) %>

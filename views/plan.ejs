@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main" class="container narrow">
+  <h1><%= user.plan_days ? '목표와 계획 바꾸기' : '목표와 계획 세우기' %></h1>
+  <% if (error) { %><p class="notice notice-red" role="alert"><%= error %></p><% } %>
+  <form method="post" action="/plan" class="stack">
+    <fieldset>
+      <legend>토익은 몇 점을 받고 싶나요?</legend>
+      <div class="goal-row">
+        <label><input type="radio" name="toeic" value="" <%= user.toeic_goal ? '' : 'checked' %> data-about=""><span>안 정함</span></label>
+        <% toeicGoals.forEach((t) => { const r = readingPlan(t); %>
+        <label><input type="radio" name="toeic" value="<%= t.score %>" <%= t.score === user.toeic_goal ? 'checked' : '' %> data-about="리스닝 약 <%= t.correct[0] %>개, 리딩 약 <%= t.correct[1] %>개를 맞혀야 합니다. 리딩은 75분에 <%= r.attempt %>문제를 풀고, Part 5는 한 문제에 <%= t.pace[0] %>초 안에 끝냅니다."><span><%= t.score %>점</span></label>
+        <% }) %>
+      </div>
+      <p class="goal-about" data-for="toeic" aria-live="polite"></p>
+      <label class="now-score">지금 점수
+        <select class="form-select" name="now">
+          <option value="">모름, 처음 봄</option>
+          <% nowScores.forEach((n) => { %><option value="<%= n %>" <%= n === user.toeic_now ? 'selected' : '' %>><%= n === 250 ? '300점 아래' : `${n - 50}점에서 ${n + 45}점` %></option><% }) %>
+        </select>
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>오픽은 어느 레벨을 받고 싶나요?</legend>
+      <div class="goal-row">
+        <label><input type="radio" name="opic" value="" <%= user.opic_goal ? '' : 'checked' %> data-about=""><span>안 정함</span></label>
+        <% opicGoals.forEach((o) => { %>
+        <label><input type="radio" name="opic" value="<%= o.level %>" <%= o.level === user.opic_goal ? 'checked' : '' %> data-about="<%= o.focus %>"><span><%= o.level %></span></label>
+        <% }) %>
+      </div>
+      <p class="goal-about" data-for="opic" aria-live="polite"></p>
+    </fieldset>
+    <h2 class="mb-0">며칠 동안 할까요?</h2>
+    <div class="planner" data-total="<%= totalStages %>">
+      <div class="preset-row" role="group" aria-label="자주 고르는 기간">
+        <% [7, 14, 21, 30, 60].forEach((d) => { %><button type="button" class="btn btn-sm btn-outline-ink" data-days="<%= d %>"><%= d %>일</button><% }) %>
+      </div>
+      <label for="days"><output id="days-out"><%= days %></output>일 안에 끝내기</label>
+      <input class="form-range" type="range" id="days" name="days" min="<%= minDays %>" max="<%= maxDays %>" value="<%= days %>">
+      <p id="plan-out" class="mb-0"></p>
+    </div>
+    <fieldset>
+      <legend>하루에 몇 문제를 풀까요?</legend>
+      <div class="goal-row">
+        <% goals.forEach((g) => { %>
+        <label><input type="radio" name="goal" value="<%= g %>" <%= g === user.daily_goal ? 'checked' : '' %>><span><%= g.toLocaleString('ko-KR') %>문제</span></label>
+        <% }) %>
+      </div>
+      <div class="form-text">단계 시험과 양치기에서 푼 문제를 모두 셉니다.</div>
+    </fieldset>
+    <label class="form-check"><input class="form-check-input" type="checkbox" name="timer" <%= user.use_timer ? 'checked' : '' %>> 문제마다 시간 제한 두기</label>
+    <button class="btn btn-ink btn-lg"><%= user.plan_days ? '이 계획으로 바꾸기' : '이 계획으로 시작하기' %></button>
+    <% if (user.plan_days) { %><p class="form-text">오늘부터 다시 셉니다. 통과한 단계와 기록은 그대로 남습니다.</p><% } %>
+  </form>
+  <% if (user.plan_days) { %>
+  <details class="mt-5">
+    <summary>계정 삭제</summary>
+    <p class="mt-3">학습 기록과 말하기 기록이 모두 지워지고 되돌릴 수 없습니다.</p>
+    <form method="post" action="/account/delete"><button class="btn btn-outline-danger">계정과 기록 삭제하기</button></form>
+  </details>
+  <% } %>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/planner.js'] }) %>
