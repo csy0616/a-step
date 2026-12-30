@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main" class="container">
+  <h1>모의고사</h1>
+  <p class="text-soft">시험장처럼 시간을 재고, 끝나기 전에는 정답을 보여 주지 않습니다. 조용한 곳에서 이어폰을 끼고 시작하세요.</p>
+
+  <section class="mt-4">
+    <h2>토익</h2>
+    <div class="mode-rows">
+      <a href="/mock/lc/full"><h3>LC 실전</h3><p>Part 2, 3, 4를 94문제. 음성은 한 번만 나오고 지난 문제로 돌아갈 수 없습니다.</p><span>약 35분</span></a>
+      <a href="/reading/full"><h3>RC 실전</h3><p>Part 5, 6, 7을 100문제. 답안지를 오가며 75분 안에 풉니다.</p><span>75분</span></a>
+      <a href="/mock/lc/half"><h3>LC 하프</h3><p>48문제로 짧게</p><span>약 18분</span></a>
+      <a href="/reading/half"><h3>RC 하프</h3><p>50문제로 짧게</p><span>38분</span></a>
+    </div>
+    <p class="text-soft small mt-2">사진을 보는 Part 1 6문제는 없습니다. 문제는 모두 직접 만든 것이라 실제 시험 점수로 환산하지 않습니다.</p>
+  </section>
+
+  <section class="section">
+    <h2>오픽</h2>
+    <div class="mode-rows">
+      <a href="/mock/opic"><h3>실전 12문제</h3><p>질문은 글 없이 소리로만, 다시 듣기는 한 번. 다 끝나면 답변을 모아 보여 줍니다.</p><span>약 30분</span></a>
+      <a href="/opic/flow"><h3>이어 말하기</h3><p>질문 글과 순서 힌트를 보며 한 주제 3문제를 연달아 답합니다.</p><span>약 6분</span></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>지난 기록</h2>
+    <% if (!logs.length) { %><p class="text-soft">아직 본 시험이 없습니다.</p>
+    <% } else { %>
+    <ul class="slow-list">
+      <% logs.forEach((l) => { %><li><span><strong><%= kinds[l.kind] %></strong> <span class="text-soft"><%= l.day %></span></span><span><% if (l.kind === 'opic') { %><%= l.total %>문제 중 <%= l.correct %>문제를 30초 넘게 말함<% } else { %><%= l.correct %>/<%= l.total %> 정답<% } %></span><span><%= Math.round(l.seconds / 60) %>분</span></li><% }) %>
+    </ul>
+    <% } %>
+  </section>
+</main>
+<%- include('partials/scripts') %>

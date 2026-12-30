@@ -1,0 +1,11 @@
+<%- include('partials/header', { bodyClass: 'focus-mode' }) %>
+<main id="main" class="quiz" data-practice="<%= practice ? 1 : 0 %>">
+  <header class="quiz-head">
+    <a class="btn btn-quiet" href="/mock">그만하기</a>
+    <h1><%= title %></h1>
+    <span class="match-time" id="count"></span>
+  </header>
+  <div class="time-track" id="track" hidden><span></span></div>
+  <div id="stage"><section class="sheet"><p>질문을 준비하고 있습니다.</p></section></div>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/opic-talk.js'] }) %>
