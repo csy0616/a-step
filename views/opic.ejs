@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main" class="container">
+  <h1>오픽</h1>
+  <p class="text-soft">질문을 듣고 머리가 하얘진다면 답변의 순서부터 몸에 익히세요. 순서가 있으면 다음에 할 말이 떠오릅니다. 처음이라면 <a href="/learn/how/opic">답하는 방법</a>부터 읽어 보세요.</p>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-lg btn-ink" href="/opic/flow">3문제 이어 말하기</a>
+    <a class="btn btn-lg btn-outline-ink" href="/mock/opic">실전 12문제 보기</a>
+  </div>
+  <section class="mt-4">
+    <h2>답변 만들기</h2>
+    <p>질문 유형마다 답변을 다섯 칸으로 나눴습니다. 말머리를 보며 한 칸씩 말하고, 낱말만 보고 이어 말하고, 마지막에는 혼자 말합니다.</p>
+    <% if (progress.count) { %><p class="notice">최근 <%= progress.count %>번 평균: 한 번에 <%= Math.round(progress.seconds) %>초<% if (progress.firstMs !== null) { %>, 첫마디까지 <%= (progress.firstMs / 1000).toFixed(1) %>초<% } %><% if (progress.linkers !== null) { %>, 연결어 <%= progress.linkers.toFixed(1) %>가지<% } %></p><% } %>
+    <div class="mode-rows">
+      <% frames.forEach((f) => { %><a href="/opic/answer/<%= f.id %>"><h3><%= f.name %></h3><p><%= f.goal %></p><span><%= f.steps.length %>칸</span></a><% }) %>
+      <a href="/drill/linker"><h3>연결어 고르기</h3><p>However, That way, Honestly 같은 말을 알맞은 자리에 넣기</p><span>30문제</span></a>
+    </div>
+  </section>
+  <section class="section">
+    <h2>빈출 문장 말하기</h2>
+    <p>어떤 주제에도 쓸 수 있는 문장 126개입니다. 말하는 동안 맞은 단어가 바로 켜지고, 다 말하면 손대지 않아도 다음 문장으로 넘어갑니다.</p>
+    <div class="mode-rows">
+      <a href="/opic/sentences"><h3>섞어서 10문장</h3><p>다시 볼 때가 된 문장과 처음 보는 문장부터</p><span><%= categories.reduce((n, c) => n + Number(c.spoken), 0) %>/126 말함</span></a>
+      <% categories.forEach((c) => { %><a href="/opic/sentences?category=<%= c.category %>"><h3><%= c.title %></h3><p><%= c.use_when %></p><span><%= c.spoken %>/<%= c.total %><% if (Number(c.due)) { %>, 복습 <%= c.due %><% } %></span></a><% }) %>
+    </div>
+  </section>
+  <p class="text-soft small section">답변 뼈대는 <a href="https://education.alaska.gov/state_board/october-2023/7.2%20ACTFLProficiencyGuidelines2012.pdf">ACTFL 말하기 기준</a>의 Advanced Low 설명(과거, 현재, 미래를 문단 길이로 이어 말하고 예상 밖의 일을 다룸)을 바탕으로 만들었습니다. 이 사이트는 등급을 예측하지 않습니다.</p>
+</main>
+<%- include('partials/scripts') %>

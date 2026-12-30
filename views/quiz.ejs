@@ -1,0 +1,13 @@
+<%- include('partials/header', { bodyClass: 'focus-mode' }) %>
+<main id="main" class="quiz" data-mode="<%= mode %>" data-step="<%= locals.step || '' %>" data-unit="<%= unitNo ?? '' %>" data-stage="<%= stage ? stage.id : '' %>" data-timer="<%= user.use_timer ? 1 : 0 %>" data-goal="<%= user.daily_goal %>" data-answered="<%= answered %>" data-tag="<%= locals.tag || '' %>" data-home="<%= locals.place ? place.href : '' %>" data-next="<%= locals.place && place.next ? place.next.href : '' %>" data-next-title="<%= locals.place && place.next ? place.next.title : '' %>" data-accent="<%= locals.accent || '' %>">
+  <header class="quiz-head">
+    <button class="btn btn-quiet" id="quit">그만하기</button>
+    <h1><%= title %></h1>
+    <button class="btn btn-quiet" id="mute" aria-pressed="false">효과음 끄기</button>
+  </header>
+  <div class="hud" id="hud"></div>
+  <div class="time-track" id="time-track" hidden><span></span></div>
+  <p class="notice" id="banner" role="status" hidden></p>
+  <section class="sheet question" id="stage" aria-live="polite"><p>문제를 준비하고 있습니다.</p></section>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/quiz.js'] }) %>

@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main" class="container answer-page" data-frame="<%= JSON.stringify(frame.steps) %>">
+  <a href="/opic">오픽 화면으로</a>
+  <h1><%= frame.name %> 답변</h1>
+  <p><%= frame.goal %></p>
+  <p class="notice"><%= frame.watch %></p>
+  <ol class="frame-map">
+    <% frame.steps.forEach(([name, what]) => { %><li><strong><%= name %></strong><span><%= what %></span></li><% }) %>
+  </ol>
+  <section class="section" id="setup">
+    <h2>질문 고르기</h2>
+    <div class="question-list">
+      <% questions.forEach((q, i) => { %>
+      <label><input type="radio" name="question" value="<%= q.id %>" data-en="<%= q.question_en %>" data-ko="<%= q.question_ko %>" data-sample="<%= q.sample_en %>" <%= i === 0 ? 'checked' : '' %>><span><%= q.question_ko %> <% if (q.best_level) { %><b class="text-red"><%= q.best_level %>단계 완료</b><% } %></span></label>
+      <% }) %>
+    </div>
+    <h2 class="mt-4">단계 고르기</h2>
+    <div class="pick-mode">
+      <button class="btn btn-lg btn-ink" data-level="1">1단계, 한 칸씩</button><p>말머리와 우리말을 보며 칸마다 한두 문장. 천천히 해도 됩니다.</p>
+      <button class="btn btn-lg btn-outline-ink" data-level="2">2단계, 이어서</button><p>칸 이름과 말머리만 보고 멈추지 않고 말합니다.</p>
+      <button class="btn btn-lg btn-outline-ink" data-level="3">3단계, 혼자</button><p>질문만 듣고 시험처럼 답합니다. 5초 안에 첫마디를 꺼내 보세요.</p>
+    </div>
+    <label class="form-check"><input class="form-check-input" type="checkbox" id="use-mic" checked> 말하는 동안 쓴 연결어를 알려 주기</label>
+    <%- include('partials/mic-note') %>
+  </section>
+  <section class="sheet section" id="stage" hidden></section>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/answer.js'] }) %>

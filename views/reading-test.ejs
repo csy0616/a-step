@@ -1,0 +1,13 @@
+<%- include('partials/header', { bodyClass: 'focus-mode' }) %>
+<main id="main" class="quiz reading-test" data-set="<%= set %>">
+  <header class="quiz-head">
+    <a class="btn btn-quiet" href="/reading">그만하기</a>
+    <h1><%= title %></h1>
+    <span class="match-time" id="clock" role="timer"></span>
+  </header>
+  <div class="time-track" id="track" hidden><span></span></div>
+  <div class="pace-now" id="pace-row" hidden><span id="pace"></span><span id="this-one"></span></div>
+  <p class="notice notice-red" id="nudge" role="status" hidden></p>
+  <div id="stage"><section class="sheet"><p>문제를 준비하고 있습니다.</p></section></div>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/reading.js'] }) %>

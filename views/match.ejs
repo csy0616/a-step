@@ -1,0 +1,8 @@
+<%- include('partials/header', { bodyClass: 'focus-mode' }) %>
+<main id="main" class="quiz quiz-wide">
+  <header class="quiz-head"><a class="btn btn-quiet" href="/drill">그만하기</a><h1>짝맞추기</h1><span class="match-time" id="clock">0.0초</span></header>
+  <p class="text-soft text-center">영어를 누르고 알맞은 뜻을 누르세요. 틀리면 2초가 더해집니다.</p>
+  <div class="match-grid" id="grid"></div>
+  <section class="sheet question" id="result" hidden></section>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/match.js'] }) %>

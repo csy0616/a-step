@@ -1,0 +1,58 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<main id="main" class="container">
+  <h1>듣기</h1>
+  <p class="text-soft">빠르기는 문제를 풀면서 0.75배에서 2배까지 바꿀 수 있고, 고른 빠르기는 다음에도 이어집니다. 푸는 방법은 <a href="/learn/how/part12">Part 1과 2</a>, <a href="/learn/how/part34">Part 3과 4</a>에 정리했습니다.</p>
+  <div class="mode-rows">
+    <a href="/drill/part2"><h2>Part 2 양치기</h2><p>질문을 듣고 세 가지 대답 중 고르기</p><span>580문제</span></a>
+    <a href="/drill/part3"><h2>Part 3 양치기</h2><p>대화를 듣고 세 문제. 한 번에 대화 3개</p><span>297문제</span></a>
+    <a href="/drill/part4"><h2>Part 4 양치기</h2><p>담화를 듣고 세 문제. 한 번에 담화 3개</p><span>486문제</span></a>
+    <a href="/mock"><h2>LC 모의고사</h2><p>시험처럼 한 번만 듣고 이어서 풀기</p><span>94문제</span></a>
+    <a href="/drill/part4?accent=nz"><h2>Part 4, 뉴질랜드</h2><p>담화 12개를 뉴질랜드 발음으로</p><span>36문제</span></a>
+    <a href="/drill/part4?accent=uk"><h2>Part 4, 영국</h2><p>담화 24개를 영국 발음으로</p><span>72문제</span></a>
+    <a href="/drill/steps"><h2>2배속 계단</h2><p>맞히면 0.1배속씩 빨라집니다. 원래 속도가 느리게 들릴 때까지</p><span><%= records.steps ? `최고 ${(records.steps / 100).toFixed(1)}배속` : '기록 없음' %></span></a>
+  </div>
+
+  <section class="section">
+    <h2>영국과 뉴질랜드 발음, 무엇이 다른가</h2>
+    <p class="text-soft">규칙을 먼저 읽고, 아래에서 같은 문장을 네 나라 사람이 읽은 녹음으로 확인하세요.</p>
+    <div class="accent-rules">
+      <% [['nz', '/drill/accent?tag=nz'], ['uk', '/drill/accent?tag=uk']].forEach(([id, href]) => { %>
+      <section>
+        <h3><%= names[id] %></h3>
+        <dl class="rule-list">
+          <% rules[id].forEach(([what, how, example]) => { %><div><dt><%= what %></dt><dd><%= how %><br><span class="text-soft"><%= example %></span></dd></div><% }) %>
+        </dl>
+        <a class="btn btn-ink" href="<%= href %>"><%= names[id] %> 발음으로 빈칸 듣기</a>
+      </section>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <h2>같은 문장, 네 나라</h2>
+    <p class="text-soft">실제 사람의 녹음입니다. 선이 올라가면 목소리가 높아진 곳, 끊긴 곳은 소리가 없거나 높이를 잴 수 없는 곳입니다. 끝이 어떻게 내려가는지 따라가 보세요.</p>
+    <div class="toolbar">
+      <label for="sentence" class="visually-hidden">문장 고르기</label>
+      <select class="form-select w-auto mw-100" id="sentence">
+        <% shared.forEach(([no, en, ko, point]) => { %><option value="<%= no %>" data-en="<%= en %>" data-ko="<%= ko %>" data-point="<%= point %>"><%= en %></option><% }) %>
+      </select>
+      <div class="segment" id="speeds" role="group" aria-label="빠르기"></div>
+      <button class="btn btn-ink" id="play-all">차례로 듣기</button>
+    </div>
+    <p class="en q-prompt" id="sentence-en" lang="en"></p>
+    <p class="text-soft" id="sentence-ko"></p>
+    <p class="notice" id="sentence-point"></p>
+    <div class="voices">
+      <% compare.forEach((c) => { %>
+      <div class="voice" data-speaker="<%= c.speaker %>">
+        <button class="btn btn-outline-ink"><%= c.name %> 듣기</button>
+        <svg class="pitch" viewBox="0 0 600 90" preserveAspectRatio="none" role="img" aria-label="<%= c.name %> 발음의 높낮이 곡선"></svg>
+      </div>
+      <% }) %>
+    </div>
+    <a class="btn btn-outline-ink mt-3" href="/drill/where">어느 나라 발음인지 맞히기</a>
+  </section>
+  <p class="text-soft small section">발음 비교와 빈칸 듣기는 <a href="https://doi.org/10.7488/ds/2645">CSTR VCTK Corpus</a>(에든버러 대학교, CC BY 4.0)의 실제 녹음을 다듬어 씁니다. Part 4 담화는 같은 자료로 학습한 합성 음성입니다. 뉴질랜드 화자는 한 명이라 사람마다 다른 억양까지 모두 담지는 못합니다.</p>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/listening.js'] }) %>

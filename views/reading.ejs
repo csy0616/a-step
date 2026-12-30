@@ -1,0 +1,74 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+<%
+  const seconds = (n) => `${Math.round(n)}초`;
+  const partName = { 5: 'Part 5', 6: 'Part 6', 7: 'Part 7' };
+  const p = stats.projection;
+%>
+<main id="main" class="container">
+  <section class="today-top">
+    <div>
+      <h1><% if (!p) { %>리딩 시간을 재 봅시다<% } else if (p.done >= 100) { %>지금 속도면 75분 안에 다 풉니다<% } else { %>지금 속도면 75분 안에 <%= p.done %>문제<% } %></h1>
+      <p class="text-soft">
+        <% if (!p) { %>미니 실전을 한 번 보면 75분 안에 몇 번까지 갈 수 있는지 계산해 드립니다.
+        <% } else { %><% if (p.done < 100) { %>100문제까지 <%= 100 - p.done %>문제 모자랍니다.<% } else { %><%= Math.floor(p.spare / 60) %>분 <%= p.spare % 60 %>초가 남습니다.<% } %>
+        <% if (p.measured.length < 3) { %> <%= [5, 6, 7].filter((n) => !p.measured.includes(n)).map((n) => partName[n]).join(', ') %>은 아직 푼 문제가 적어 목표 속도로 계산했습니다.<% } %><% } %>
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-lg btn-ink" href="/reading/mini">미니 실전</a>
+        <a class="btn btn-lg btn-outline-ink" href="/drill/grammar">문법 양치기</a>
+        <a class="btn btn-lg btn-outline-ink" href="/learn">문법부터 배우기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>내 속도와 목표 속도</h2>
+    <p class="text-soft">75분을 Part 5에 10분, Part 6에 8분, Part 7에 55분으로 나누고 2분을 마킹에 남긴 기준입니다. 최근 400문제로 계산하고, 2초 안에 고른 답은 찍은 것으로 보고 뺍니다.</p>
+    <div class="pace-list">
+      <% stats.parts.forEach((x) => { const over = x.n && x.seconds > x.target; %>
+      <div class="pace-row">
+        <strong><%= partName[x.part] %></strong>
+        <div class="pace-bar" aria-hidden="true"><span class="<%= over ? 'over' : '' %>" data-width="<%= x.n ? Math.min(100, (x.seconds / x.target) * 50) : 0 %>"></span><i></i></div>
+        <span><% if (x.n) { %><b class="<%= over ? 'text-red' : '' %>"><%= seconds(x.seconds) %></b> / 목표 <%= x.target %>초, 정답률 <%= Math.round(x.accuracy * 100) %>%<% } else { %>기록 없음 / 목표 <%= x.target %>초<% } %></span>
+      </div>
+      <% }) %>
+    </div>
+    <% if (stats.total) { %>
+    <div class="kind-list">
+      <div><b><%= stats.kinds.slowRight %></b><h3>맞혔지만 느림</h3><p>실력은 있습니다. 같은 유형을 20초 속도로 반복하세요.</p></div>
+      <div><b><%= stats.kinds.slowWrong %></b><h3>틀렸고 느림</h3><p>시간을 가장 많이 뺏는 문제입니다. 시험에서는 찍고 넘어가세요.</p></div>
+      <div><b><%= stats.kinds.fastWrong %></b><h3>빨랐지만 틀림</h3><p>함정에 걸렸거나 모르는 내용입니다. 해설을 읽고 복습하세요.</p></div>
+    </div>
+    <% } %>
+    <% const slow = stats.tags.filter((t) => t.seconds > t.target).slice(0, 5); if (slow.length) { %>
+    <h3 class="mt-4">시간을 많이 쓰는 유형</h3>
+    <ul class="slow-list">
+      <% slow.forEach((t) => { %><li><span><strong><%= t.tag %></strong> <span class="text-soft"><%= partName[t.part] %></span></span><span>평균 <%= seconds(t.seconds) %>, 목표보다 <%= seconds(t.seconds - t.target) %> 느림</span><% if (t.part === 5) { %><a href="/drill/grammar?tag=<%= encodeURIComponent(t.tag) %>">이 유형만 풀기</a><% } else { %><a href="/reading/p<%= t.part %>">Part <%= t.part %> 풀기</a><% } %></li><% }) %>
+    </ul>
+    <% } %>
+  </section>
+
+  <section class="section">
+    <h2>시간을 줄이는 순서</h2>
+    <p>처음이라면 푸는 방법부터 읽으세요: <a href="/learn/how/part5">Part 5</a>, <a href="/learn/how/part6">Part 6</a>, <a href="/learn/how/part7">Part 7</a>, <a href="/learn/how/time">시간 나누기</a></p>
+    <ol class="steps">
+      <li>
+        <h3>한 문제 20초에 익숙해지기</h3>
+        <p>보기 네 개를 먼저 봅니다. 뿌리가 같고 끝만 다르면 자리 문제이므로 빈칸 앞뒤만 보고 고릅니다. 뜻이 다른 단어 네 개면 문장을 읽습니다. 20초가 지나면 화면이 알려 줍니다.</p>
+        <div class="chip-row"><a class="chip" href="/drill/grammar">전체</a><% grammarTags.forEach((t) => { %><a class="chip" href="/drill/grammar?tag=<%= encodeURIComponent(t.tag) %>"><%= t.tag %> <small><%= t.count %></small></a><% }) %></div>
+      </li>
+      <li>
+        <h3>파트별로 시간 안에 끝내기</h3>
+        <p>Part 6의 문장 넣기는 앞뒤 문장의 it, this, both가 무엇을 가리키는지로 풉니다. Part 7은 질문을 먼저 읽고, 지문에서 그 단어를 찾은 뒤 그 문장만 꼼꼼히 봅니다.</p>
+        <div class="chip-row"><a class="chip" href="/reading/p5">Part 5, 30문제 10분</a><a class="chip" href="/reading/p6">Part 6, 16문제 8분</a><a class="chip" href="/reading/p7">Part 7, 지문 3개</a></div>
+      </li>
+      <li>
+        <h3>버리는 연습까지 실전처럼</h3>
+        <p>목표 시간의 두 배를 쓰면 찍고 넘어가라는 알림이 뜹니다. 표시해 두고 넘어갔다가 시간이 남으면 돌아오세요. 어려운 한 문제를 버리면 뒤의 쉬운 세 문제를 풀 수 있습니다.</p>
+        <div class="chip-row"><a class="chip" href="/reading/mini">미니 실전, 약 20분</a><a class="chip" href="/reading/long">긴 실전, 82문제 54분</a></div>
+      </li>
+    </ol>
+  </section>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/today.js'] }) %>

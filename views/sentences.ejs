@@ -1,0 +1,14 @@
+<%- include('partials/header', { bodyClass: 'focus-mode' }) %>
+<main id="main" class="quiz" data-category="<%= category ? category.category : '' %>">
+  <header class="quiz-head"><a class="btn btn-quiet" id="quit" href="/opic">그만하기</a><h1><%= title %></h1><span class="match-time" id="count"></span></header>
+  <section class="sheet question" id="stage">
+    <h2>말하는 방법을 고르세요</h2>
+    <div class="pick-mode">
+      <button class="btn btn-lg btn-ink" data-mode="read">따라 말하기</button><p>영어를 보고 소리 내어 읽습니다. 말한 단어부터 켜집니다.</p>
+      <button class="btn btn-lg btn-outline-ink" data-mode="recall">외워 말하기</button><p>우리말만 보고 영어로 말합니다. 맞힌 단어가 하나씩 나타납니다.</p>
+    </div>
+    <label class="form-check"><input class="form-check-input" type="checkbox" id="model-first" checked> 문장이 나올 때 먼저 들려주기</label>
+    <%- include('partials/mic-note') %>
+  </section>
+</main>
+<%- include('partials/scripts', { scripts: ['/js/sentences.js'] }) %>
