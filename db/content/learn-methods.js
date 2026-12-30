@@ -1,0 +1,138 @@
+/**
+ * 문제를 풀기 전에 읽는 파트별 푸는 방법.
+ * example.walk는 예제를 푸는 순서이고, 화면에서는 직접 풀어 본 뒤에 펼친다.
+ */
+module.exports = [
+  {
+    id: 'time', title: '시험 전체와 시간 나누기', summary: '두 시간 동안 무엇을 몇 분에 푸는지',
+    intro: '토익은 듣기 100문제 약 45분, 읽기 100문제 75분이다. 듣기는 방송이 시간을 정하지만 읽기는 내가 나눠야 한다. 시간이 모자란 사람은 실력보다 순서를 먼저 바꾼다.',
+    table: [['파트', '문제 수', '목표 시간', '한 문제'], ['Part 5', '30', '10분', '20초'], ['Part 6', '16', '8분', '30초'], ['Part 7', '54', '55분', '약 1분'], ['마킹과 확인', '', '2분', '']],
+    steps: [
+      ['쉬운 점수부터 모은다', 'Part 5와 6을 18분 안에 끝내고 Part 7로 간다. 여기서 1분씩 아끼면 Part 7 마지막 지문을 읽을 시간이 생긴다.'],
+      ['목표 시간의 두 배에서 멈춘다', 'Part 5에서 40초가 지났으면 가장 그럴듯한 답을 찍고 넘어간다. 토익은 틀려도 점수를 깎지 않으므로 빈칸은 남기지 않는다.'],
+      ['마킹은 그때그때 한다', '문제를 풀자마자 답안지에 칠한다. 마지막에 몰아서 하면 밀려 쓰거나 시간이 모자란다.'],
+      ['시계를 볼 자리를 정한다', 'Part 5가 끝났을 때, Part 6이 끝났을 때, Part 7 단일 지문이 끝났을 때 세 번만 본다.'],
+      ['5분 남으면 바꾼다', '남은 지문을 다 읽으려 하지 않는다. 동의어 문제, 날짜나 이름을 찾는 문제처럼 한 곳만 보면 되는 것부터 풀고 나머지는 한 번호로 찍는다.'],
+    ],
+    mistakes: ['Part 5 한 문제에 1분 넘게 쓴다. 뒤의 쉬운 문제 세 개를 잃는 셈이다.', '모르는 단어를 해석하려고 멈춘다. 답과 상관없는 단어일 때가 많다.'],
+    practice: [['내 속도 재기', '/reading/mini'], ['내 기록 보기', '/reading']],
+  },
+  {
+    id: 'part5', title: 'Part 5 푸는 방법', summary: '보기를 먼저 보고 해석할지 말지 정하기',
+    intro: '문장을 처음부터 읽지 않는다. 보기 네 개를 먼저 보면 이 문제가 문법인지 어휘인지 알 수 있고, 문법이면 빈칸 앞뒤만 봐도 풀리는 일이 많다.',
+    table: [['보기의 모양', '묻는 것', '볼 곳'], ['뿌리가 같고 끝이 다름 (vary, various, variety)', '품사 자리', '빈칸 바로 앞뒤'], ['한 동사의 여러 모양 (sends, sent, to send)', '동사 자리, 수, 태, 시제', '문장에 동사가 있는지, 주어, 목적어, 시간 표현'], ['대명사 (he, his, him, himself)', '격', '빈칸 바로 뒤'], ['접속사와 전치사 (because, due to)', '뒤에 절인지 명사인지', '빈칸 뒤 끝까지'], ['뜻이 다른 단어 네 개', '어휘', '짝이 되는 단어, 그다음 문장 전체']],
+    steps: [
+      ['보기를 훑는다 (2초)', '위 표에서 어느 유형인지 정한다.'],
+      ['문법이면 자리부터 본다 (5초)', '빈칸 앞뒤 단어로 올 수 없는 보기를 지운다. 하나만 남으면 해석하지 않고 고른다.'],
+      ['어휘면 짝을 찾는다 (10초)', '빈칸과 바로 이어지는 동사, 명사, 전치사를 찾는다. meet a deadline처럼 함께 다니는 짝이면 바로 답이다.'],
+      ['그래도 남으면 해석한다', '주어, 동사, 목적어만 뽑아 뜻을 본다.'],
+      ['20초가 넘으면 표시하고 넘어간다', '찍은 문제에 표시해 두고 시간이 남으면 돌아온다.'],
+    ],
+    example: {
+      question: 'The manager was impressed by the ------- of the new employees.',
+      choices: ['enthusiastic', 'enthusiasm', 'enthusiastically', 'enthused'], answer: 'enthusiasm',
+      walk: ['보기: enthus-로 뿌리가 같고 끝만 다르다. 품사 문제이다.', '빈칸 앞은 the, 뒤는 of이다. 관사와 전치사 사이는 명사 자리이다.', '명사는 enthusiasm뿐이다. impressed의 뜻을 몰라도 5초 만에 풀린다.'],
+    },
+    mistakes: ['보기를 보기 전에 문장부터 해석한다.', '빈칸 바로 앞 명사에 동사의 수를 맞춘다. 수식어를 걷어 내고 진짜 주어를 찾는다.', '아는 뜻만 보고 고른다. 뒤에 오는 전치사나 목적어까지 맞아야 한다.'],
+    practice: [['문법 양치기', '/drill/grammar'], ['Part 5, 30문제 10분', '/reading/p5']],
+  },
+  {
+    id: 'part6', title: 'Part 6 푸는 방법', summary: '앞뒤 문장을 이어 읽기',
+    intro: '짧은 글 네 개에 빈칸이 네 개씩 있다. 두세 개는 Part 5처럼 풀리지만, 시제, 연결어, 문장 넣기는 앞뒤 문장을 봐야 한다.',
+    table: [['유형', '단서'], ['품사, 어휘', '빈칸이 있는 문장. 어휘는 앞 문장에 같은 뜻의 말이 있을 때가 많다'], ['시제', '글의 날짜와 다른 문장의 시제. 빈칸 문장만 보면 답이 둘로 보인다'], ['연결어', '앞 문장과 뒤 문장의 관계'], ['문장 넣기', '보기 속 this, it, they, also, however가 가리키는 것']],
+    steps: [
+      ['제목과 첫 문장을 읽는다', '이메일인지 공지인지, 누가 누구에게 무슨 일로 쓰는지만 잡는다.'],
+      ['순서대로 읽으며 푼다', '빈칸만 골라 읽지 않는다. 글이 짧아서 이어 읽는 편이 더 빠르다.'],
+      ['연결어는 두 문장을 한 줄로 줄인다', '"할인한다. 물량이 적다."처럼 줄이면 반대인지 결과인지 보인다.'],
+      ['문장 넣기는 마지막에 푼다', '빈칸 앞 문장의 명사와 보기의 대명사를 잇는다. 보기에 The system이 있으면 앞에 시스템 이야기가 나와 있어야 한다.'],
+    ],
+    example: {
+      text: 'Our parking garage will be closed for repairs from May 6 to May 10. -------. We are sorry for any trouble this may cause.',
+      question: '빈칸에 알맞은 문장을 고르세요.',
+      choices: ['Tickets can be purchased online.', 'During this time, please use the lot behind the building.', 'The garage was opened ten years ago.', 'Thank you for applying for the position.'],
+      answer: 'During this time, please use the lot behind the building.',
+      walk: ['앞 문장은 5월 6일부터 10일까지 주차장을 닫는다는 내용이다.', '뒤 문장은 불편을 드려 죄송하다는 말이다. 사이에는 닫힌 동안 어떻게 하라는 안내가 어울린다.', 'During this time의 this가 앞의 날짜를 가리킨다. 이렇게 대명사가 이어지는 보기가 답이다.'],
+    },
+    mistakes: ['문장 넣기에 1분 넘게 쓴다. 나머지 세 문제와 점수가 같다.', '시제 문제를 빈칸 문장만 보고 고른다.', '접속부사 자리에 접속사를 넣는다. 마침표 뒤, 쉼표 앞은 접속부사이다.'],
+    practice: [['Part 6, 16문제 8분', '/reading/p6'], ['접속사 구분 배우기', '/learn/grammar/connectors']],
+  },
+  {
+    id: 'part7', title: 'Part 7 푸는 방법', summary: '질문 먼저, 지문은 나중에',
+    intro: '지문을 다 읽고 풀면 시간이 모자란다. 질문을 먼저 읽고 무엇을 찾을지 정한 다음, 지문에서 그 부분을 찾아 꼼꼼히 읽는다. 답은 지문과 다른 말로 바꿔 쓰여 있다.',
+    table: [['질문 유형', '질문 모양', '찾는 곳'], ['주제, 목적', 'What is the purpose of ...?', '제목과 첫 두세 문장'], ['세부 사항', 'When, Who, How much ...?', '질문 속 이름, 날짜, 숫자 옆'], ['추론', 'What is suggested about ...?', '관련 문장을 찾고, 지문에 근거가 있는 것만'], ['NOT 문제', 'What is NOT mentioned ...?', '보기 세 개를 지문에서 찾아 지운다'], ['동의어', 'The word "..." is closest in meaning to', '그 단어가 있는 문장에 보기를 넣어 본다'], ['의도 파악', 'What does ... mean when they write ...?', '그 말 바로 앞의 상대방 말'], ['문장 위치', 'In which of the positions ...?', '문장 속 this, also, however가 이어지는 곳']],
+    steps: [
+      ['지문의 종류와 제목을 본다 (5초)', '이메일이면 보낸 사람, 받는 사람, 제목을 함께 본다.'],
+      ['질문만 먼저 읽는다 (10초)', '보기는 아직 읽지 않는다. 질문에서 이름, 날짜, 숫자 같은 찾을 말에 표시한다.'],
+      ['지문에서 그 말을 찾는다', '문제 순서와 지문 순서는 대개 같다. 첫 문제의 답은 앞쪽, 마지막 문제의 답은 뒤쪽에 있을 때가 많다.'],
+      ['찾은 문장을 읽고 보기를 본다', '같은 단어가 그대로 나온 보기보다 뜻이 같게 바꿔 쓴 보기를 의심한다.'],
+      ['지문이 두세 개이면 연결 문제를 찾는다', '한 지문의 날짜나 이름을 다른 지문의 표나 조건과 맞춰야 풀리는 문제가 있다. 표, 일정, 요금이 보이면 다른 지문과 이어진다고 생각한다.'],
+    ],
+    example: {
+      text: 'Dear Ms. Holt, Thank you for your order. Unfortunately, the blue chair you chose is no longer being made. We can send the same model in gray at a 15 percent discount, or return your payment. Please let us know by Friday.',
+      question: 'What problem does the e-mail mention?',
+      choices: ['A payment was not received.', 'An item has been discontinued.', 'A delivery address is wrong.', 'A store is closed on Friday.'], answer: 'An item has been discontinued.',
+      walk: ['질문의 problem을 찾는다. 문제는 Unfortunately 뒤에 나올 때가 많다.', '"the blue chair ... is no longer being made"가 근거 문장이다. 더는 만들지 않는다는 뜻이다.', '보기에서 no longer being made를 바꿔 쓴 것은 discontinued(단종된)이다.', 'payment와 Friday는 지문에 있는 단어를 그대로 쓴 함정이다. 뜻이 다르다.'],
+    },
+    mistakes: ['지문을 처음부터 끝까지 해석한 뒤 질문을 읽는다.', '내 상식으로 추론한다. suggested, implied 문제도 근거는 지문에 있다.', 'NOT 문제를 먼저 푼다. 시간이 가장 많이 드니 그 지문에서 마지막에 푼다.'],
+    practice: [['Part 7, 지문 3개', '/reading/p7'], ['바꿔 쓰기 표현 배우기', '/learn/phrases/paraphrase']],
+  },
+  {
+    id: 'part12', title: 'Part 1과 2 푸는 방법', summary: '사진 묘사와 짧은 질문',
+    intro: 'Part 1은 사진을 보고 맞는 설명을, Part 2는 질문을 듣고 알맞은 대답을 고른다. 보기가 종이에 적혀 있지 않으므로 답을 찾기보다 아닌 것을 지우는 편이 안전하다.',
+    table: [['질문의 첫 단어', '기다릴 대답'], ['Who', '사람 이름, 직책, 부서'], ['When', '시간, 날짜, 아직 정해지지 않았다'], ['Where', '장소, 사람(가진 사람), 웹사이트'], ['Why', '이유, To + 동사, 때로는 because 없이'], ['How', '방법, 상태. How long, How many는 숫자'], ['Which, What + 명사', '그 명사에 대한 것, the one'], ['일반 의문문 (Do, Is, Can)', 'Yes나 No, 또는 바로 다음 정보'], ['A or B', '둘 중 하나, 둘 다, 아무거나'], ['평서문', '맞장구, 해결책, 되묻기']],
+    steps: [
+      ['Part 1: 사람이 한 명이면 동작을 본다', 'wearing(입고 있는 상태)과 putting on(입는 중)을 구분한다. 사진에 없는 물건이 들리면 바로 지운다.'],
+      ['Part 1: 사물 사진은 위치와 상태를 본다', 'have been stacked처럼 되어 있는 상태가 답이다. is being stacked는 누가 지금 쌓고 있어야 맞다.'],
+      ['Part 2: 첫 두 단어에 집중한다', 'When, Where, Who만 정확히 들어도 많이 지울 수 있다. When과 Where는 소리가 비슷하니 특히 조심한다.'],
+      ['Part 2: 들린 단어가 되풀이되면 의심한다', '질문의 단어나 소리가 비슷한 단어(copy와 coffee)를 쓴 대답은 함정일 때가 많다.'],
+      ['Part 2: 의문사 질문에 Yes나 No는 지운다', 'Who, When, Where, Why로 물으면 Yes나 No로 답하지 않는다.'],
+      ['놓치면 바로 버린다', '한 문제를 생각하다가 다음 문제까지 놓치지 않는다.'],
+    ],
+    example: {
+      question: 'Where did you put the client\'s file?',
+      choices: ['Yes, I did.', 'About ten pages.', 'Mr. Shaw has it.'], answer: 'Mr. Shaw has it.',
+      walk: ['첫 단어가 Where이다. Yes로 답한 첫 번째 보기를 지운다.', 'About ten pages는 How long이나 How many에 맞는 대답이다. file에서 떠오르는 pages로 유혹한다.', '장소 대신 가지고 있는 사람을 말한 세 번째가 자연스럽다. 이렇게 돌려 말하는 대답이 자주 나온다.'],
+    },
+    mistakes: ['"I don\'t know, Ask Mr. Kim" 같은 대답을 지운다. 모른다는 대답은 대부분의 질문에 어울려 답일 때가 많다.', 'Why don\'t you(we)를 이유를 묻는 말로 듣는다. 제안하는 말이다.'],
+    practice: [['귀 훈련', '/drill/ear'], ['발음 차이 배우기', '/listening']],
+  },
+  {
+    id: 'part34', title: 'Part 3과 4 푸는 방법', summary: '질문을 먼저 읽고 순서대로 듣기',
+    intro: 'Part 3은 대화, Part 4는 한 사람의 말이다. 하나를 듣고 세 문제를 푼다. 듣기 전에 질문을 읽어 두어야 무엇을 들을지 알 수 있다.',
+    table: [['질문에 나오는 말', '들을 때 기다릴 신호'], ['주제, 목적', '첫 두 문장. I\'m calling to, This is an announcement'], ['장소, 직업', '그 장소에서만 쓰는 단어. prescription이면 약국'], ['문제점', 'but, unfortunately, however, I\'m afraid 뒤'], ['부탁, 제안', 'Could you, Please, Why don\'t you, I suggest 뒤'], ['다음에 할 일', '마지막 문장. I\'ll, Let me, next, right after'], ['표, 그림', '보기에 적힌 말이 아니라 표의 다른 칸이 들린다'], ['왜 이렇게 말했나', '그 말 바로 앞 문장의 상황']],
+    steps: [
+      ['안내 방송이 나올 때 질문 세 개를 읽는다', '질문의 핵심 단어만 본다. 보기는 짧은 것만 훑는다.'],
+      ['순서대로 온다고 믿는다', '첫 문제의 단서는 앞, 둘째는 가운데, 셋째는 끝에 나오는 일이 많다.'],
+      ['들으면서 바로 고른다', '다 듣고 기억해서 풀지 않는다. 단서가 들리면 바로 표시하고 눈은 다음 질문으로 옮긴다.'],
+      ['바꿔 말한 답을 찾는다', '녹음의 "20 percent off"가 보기에서는 "a discount"가 된다.'],
+      ['문제를 읽어 주는 동안 다음 세트로 간다', '질문을 다시 읽어 주는 시간에 다음 질문 세 개를 미리 읽는다. 이 흐름을 놓치지 않는 것이 가장 중요하다.'],
+    ],
+    example: {
+      text: 'Attention, passengers. The 3 o\'clock ferry to Pine Island has been canceled because of strong winds. Please visit the ticket counter to change your booking.',
+      question: 'What are the listeners asked to do?',
+      choices: ['Wait on the ferry', 'Go to a ticket counter', 'Call the weather center', 'Show their passports'], answer: 'Go to a ticket counter',
+      walk: ['질문의 asked to do를 보고 부탁하는 말을 기다린다.', 'Please가 들리면 그 뒤가 답이다. "Please visit the ticket counter"', 'visit이 보기에서는 Go to로 바뀌었다.', 'ferry와 winds(날씨)는 들린 단어를 쓴 함정이다.'],
+    },
+    mistakes: ['놓친 문제를 붙잡고 있다가 다음 담화의 앞부분을 놓친다.', '들린 단어가 그대로 있는 보기를 고른다.'],
+    practice: [['Part 4 양치기', '/drill/part4'], ['2배속 계단', '/drill/steps']],
+  },
+  {
+    id: 'opic', title: '오픽 답하는 방법', summary: '외운 티 없이 끊기지 않고 말하기',
+    intro: '오픽은 문법을 하나 틀렸다고 떨어지는 시험이 아니다. 질문에 맞는 이야기를 끊기지 않고 이어 가는지, 과거, 현재, 미래를 나눠 말하는지, 문단처럼 이어지는지를 본다.',
+    table: [['질문 유형', '들리는 말', '꼭 넣을 것'], ['묘사', 'Describe, Tell me about', '현재 시제, 보이는 것 두세 가지, 내 느낌'], ['습관', 'What do you usually do', '현재 시제, 순서(first, then, after that)'], ['경험', 'Tell me about a time when', '과거 시제, 언제, 어디서, 무슨 일, 그래서 어떻게'], ['비교', 'How has it changed', '전에는(used to), 지금은(now), 차이(while, whereas)'], ['롤플레이', 'Ask three or four questions, call and explain', '인사, 상황 설명, 질문이나 해결책 두세 개, 마무리']],
+    steps: [
+      ['질문에서 시제를 듣는다', '경험을 물었는데 현재로 답하면 질문을 놓친 것처럼 들린다.'],
+      ['첫 문장으로 시간을 번다', '"That\'s an interesting question. Let me think."처럼 짧게 시작하고 바로 핵심을 말한다.'],
+      ['한 문장씩 살을 붙인다', '무엇, 왜, 예를 들어, 그래서 순서로 이어 가면 1분에서 2분이 채워진다.'],
+      ['막히면 돌려 말한다', '단어가 생각나지 않으면 "It\'s like a kind of ..."로 설명한다. 멈추는 것보다 낫다.'],
+      ['느낌으로 닫는다', '"So that\'s why I love it."처럼 끝을 알려 주면 정리된 답으로 들린다.'],
+    ],
+    example: {
+      question: 'Tell me about a memorable trip you took.',
+      sample: 'Let me think. I guess the most memorable one was my trip to Busan two years ago. I went there with my sister, and we were planning to swim all day. But as soon as we arrived, it started pouring! So instead, we ended up in a tiny noodle shop, and honestly, it was the best meal I\'ve ever had. Looking back, the rain made the trip even more special.',
+      walk: ['a time, a trip이라고 물었으므로 과거 시제로 말한다. was, went, arrived', '언제(two years ago), 누구와(my sister), 무슨 일(pouring)이 들어 있다.', 'But, So instead, honestly, Looking back이 문장을 이어 준다. 이 연결어가 답을 문단처럼 들리게 한다.', '마지막 문장이 느낌으로 닫는다.'],
+    },
+    mistakes: ['외운 글을 빠르게 읽듯이 말한다. 질문과 어긋나면 바로 티가 난다.', '틀린 단어를 고치려고 문장을 처음부터 다시 한다. 짧게 고치고 이어 간다.'],
+    practice: [['답변 순서 연습', '/opic'], ['연결어 고르기', '/drill/linker']],
+  },
+];
