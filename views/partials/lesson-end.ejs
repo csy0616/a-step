@@ -1,0 +1,5 @@
+<div class="lesson-end">
+  <a class="btn btn-lg btn-ink" href="/drill/lesson?tag=<%= place.item.id %>"><%= count %>문제로 확인하기</a>
+  <% if (place.next) { %><a class="btn btn-lg btn-outline-ink" href="<%= place.next.href %>">다음: <%= place.next.title %></a><% } %>
+  <% if (place.previous) { %><a class="btn btn-lg btn-quiet" href="<%= place.previous.href %>">이전: <%= place.previous.title %></a><% } %>
+</div>

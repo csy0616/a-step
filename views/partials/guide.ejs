@@ -1,0 +1,8 @@
+<% if (guide) { %><div class="guide">
+  <dl>
+    <% if (guide.asks) { %><dt>묻는 것</dt><dd><%= guide.asks %></dd><% } %>
+    <% if (guide.bait) { %><dt>낚는 방법</dt><dd><%= guide.bait %></dd><% } %>
+    <% if (guide.notes.length) { %><dt>다른 보기</dt><dd><ul><% guide.notes.forEach(([choice, note]) => { %><li class="<%= choice === given ? 'mine' : '' %>"><b class="en" lang="en"><%= choice %></b> <%= note %><% if (choice === given) { %><span class="text-red"> (내 답)</span><% } %></li><% }) %></ul></dd><% } %>
+  </dl>
+  <a href="/learn/types/<%= guide.type.id %>"><%= guide.type.title %> 문제 푸는 순서 보기</a>
+</div><% } %>

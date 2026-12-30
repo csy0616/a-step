@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title ? `${title} | 에이스텝` : '에이스텝: 목표 등급까지 한 단계씩, 토익·오픽' %></title>
+  <meta name="description" content="기간만 정하면 하루 분량이 나옵니다. 단어, 문법, 리스닝, 문장, 말하기를 섞어 많이 푸는 토익·오픽 학습 사이트.">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/fonts/plex/400.css">
+  <link rel="stylesheet" href="/vendor/fonts/plex/600.css">
+  <link rel="stylesheet" href="/vendor/fonts/plex/700.css">
+  <link rel="stylesheet" href="/vendor/fonts/serif/latin-400.css">
+  <link rel="stylesheet" href="/vendor/fonts/serif/latin-600.css">
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="<%= locals.bodyClass || '' %>">
+<a class="visually-hidden-focusable skip-link" href="#main">본문으로 건너뛰기</a>
+<svg width="0" height="0" class="position-absolute" aria-hidden="true">
+  <symbol id="sheep" viewBox="0 0 48 34">
+    <path d="M17 24v8M31 24v8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="25" cy="16" rx="19" ry="12" fill="var(--wool, #fff)" stroke="var(--ink)" stroke-width="2"/>
+    <ellipse cx="8" cy="13" rx="6.5" ry="5.5" fill="var(--ink)"/>
+    <ellipse cx="12.5" cy="8.5" rx="3.6" ry="1.9" fill="var(--ink)" transform="rotate(-28 12.5 8.5)"/>
+    <circle cx="6" cy="12" r="1.1" fill="#fff"/>
+  </symbol>
+</svg>

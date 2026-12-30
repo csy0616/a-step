@@ -1,0 +1,9 @@
+<div class="stage-head">
+  <a href="/today">오늘 화면으로</a>
+  <h1><%= unit.title %>: <%= stage.name %></h1>
+  <nav class="stage-nav" aria-label="이 단원의 단계">
+    <% unitPlan.stages.forEach((s) => { %>
+    <a href="/unit/<%= unit.unit_no %>/<%= s.id %>" <% if (s.id === stage.id) { %>aria-current="page"<% } %>><span class="bubble <%= s.passed ? 'filled' : '' %>" aria-hidden="true"></span><%= s.name %><% if (s.passed) { %><span class="visually-hidden"> 통과</span><% } %></a>
+    <% }) %>
+  </nav>
+</div>

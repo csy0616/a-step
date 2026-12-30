@@ -1,0 +1,21 @@
+<header class="site-header">
+  <div class="container d-flex align-items-center flex-wrap gap-2">
+    <a class="brand" href="<%= user ? '/today' : '/' %>"><svg class="sheep-icon" aria-hidden="true"><use href="#sheep"/></svg>에이스텝</a>
+    <% if (user) { %>
+    <nav class="main-nav" aria-label="주 메뉴">
+      <% [['/today', '오늘'], ['/routine', '루틴'], ['/games', '게임'], ['/mock', '모의고사'], ['/learn', '학습'], ['/drill', '양치기'], ['/notes', '오답 노트'], ['/listening', '듣기'], ['/reading', '리딩'], ['/opic', '오픽'], ['/words', '단어장'], ['/goal', '목표']].forEach(([href, name]) => { %>
+        <a href="<%= href %>" <% if (path.startsWith(href) || (href === '/goal' && path === '/plan')) { %>aria-current="page"<% } %>><%= name %></a>
+      <% }) %>
+    </nav>
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <% if (user.is_guest) { %><a class="btn btn-sm btn-outline-ink" href="/signup">기록 저장하기</a><% } %>
+      <form method="post" action="/logout"><button class="btn btn-sm btn-quiet">로그아웃</button></form>
+    </div>
+    <% } else { %>
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <a class="btn btn-sm btn-quiet" href="/login">로그인</a>
+      <a class="btn btn-sm btn-outline-ink" href="/signup">회원가입</a>
+    </div>
+    <% } %>
+  </div>
+</header>

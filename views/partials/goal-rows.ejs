@@ -1,0 +1,13 @@
+<ul class="goal-rows">
+  <li class="goal-head" aria-hidden="true"><span></span><span>점검할 것</span><span></span><span>목표</span><span>지금</span><span></span></li>
+  <% items.forEach((x) => { %>
+  <li>
+    <i class="bubble <%= x.state === 'ok' ? 'filled' : '' %>" role="img" aria-label="<%= { ok: '통과', short: '모자람', unknown: '아직 모름' }[x.state] %>"></i>
+    <div><b><%= x.name %></b><% if (x.isFirst) { %><small>이 점수에서 먼저</small><% } %></div>
+    <span class="goal-what text-soft"><%= x.what %></span>
+    <span class="goal-need" data-name="목표"><%= x.need %></span>
+    <span class="goal-now <%= x.state %>" data-name="지금"><%= x.state === 'unknown' && x.more ? `${x.more}개 더 하면 나옴` : x.now ?? '기록 없음' %></span>
+    <a class="goal-link" href="<%= x.href %>"><%= x.state === 'ok' ? '더 하기' : '연습하기' %></a>
+  </li>
+  <% }) %>
+</ul>
